@@ -1,0 +1,37 @@
+{
+  "name": "web-spider-king",
+  "version": "3.0.0",
+  "owner": "workspace maintainer (unassigned)",
+  "updated_at": "2026-11-14",
+  "status": "experimental",
+  "maturity_tier": "experimental",
+  "lifecycle_stage": "local-candidate",
+  "context_budget_tier": "production",
+  "review_cadence": "monthly",
+  "skill_archetype": "production",
+  "delivery_label": "v3",
+  "local_use": "available; explicit offline validation only",
+  "public_redistribution": "blocked-pending-permissions",
+  "target_platforms": [
+    "openai",
+    "claude",
+    "generic",
+    "agent-skills-compatible",
+    "vscode"
+  ],
+  "factory_components": [
+    "references",
+    "scripts",
+    "reports"
+  ],
+  "release_blockers": [
+    "public redistribution permissions unknown; local use not blocked"
+  ],
+  "validation_scope": "local package, fixtures and bounded model behavior; not universal browser or business equivalence",
+  "unverified_capabilities": [
+    "real target SDK and full dynamic business acceptance",
+    "full 191-task model execution",
+    "OOPIF and Worker-internal debugging",
+    "all launch parameters and environment module combinations"
+  ]
+}

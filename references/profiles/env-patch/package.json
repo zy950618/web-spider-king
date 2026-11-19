@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:browser": "node tests/browser-differential.mjs",
+    "test": "node tests/run-suite.mjs"
+  }
+}

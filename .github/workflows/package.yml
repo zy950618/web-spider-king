@@ -1,0 +1,20 @@
+name: Local package candidate
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Candidate standard install and offline gate
+        run: python -B scripts/build_release.py --output "$RUNNER_TEMP/web-spider-king-v2.zip" --report "$RUNNER_TEMP/release-report.json"

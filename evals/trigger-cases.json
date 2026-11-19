@@ -1,0 +1,1 @@
+{"should_trigger":["定位 Web 请求签名生成入口","对给定 JavaScript 做保守 AST 解混淆","分析 HAR 响应字段与页面金额的对应关系","验证本地 JS helper 的动态 Cookie 输入与实例生命周期"],"should_not_trigger":["逆向 Android APK","分析 iOS Mach-O","微信小程序 wx.request 逆向","设计一个营销网页"],"near_neighbor":["只格式化压缩 JavaScript，不分析协议","普通 Node.js 文件读取函数"]}

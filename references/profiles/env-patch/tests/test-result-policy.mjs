@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {classify} from './result-policy.mjs';
+const custom={unsupported:'custom',expected:3};
+const absent={type:'error',name:'ReferenceError',message:'not defined'};
+const value={type:'value',value:3};
+assert.equal(classify(custom,absent,value).status,'unsupported');
+for(const bad of [{type:'value',value:999999},{type:'error',phase:'load',name:'SyntaxError'},{type:'timeout'},{type:'error',name:'Error',message:'unexpected'}])assert.equal(classify(custom,absent,bad).status,'fail');
+assert.equal(classify(custom,{type:'harness-error'},value).status,'fail');
+assert.equal(classify({unsupported:'unknown'},absent,value).status,'fail');
+const transport={unsupported:'transport',kind:'transport',module:'webapi/network.js'};
+const expected={type:'error',name:'TypeError',message:'HTTP transport is not implemented'};
+assert.equal(classify(transport,value,expected).status,'unsupported');
+assert.equal(classify(transport,value,{...expected,phase:'load'}).status,'fail');
+assert.equal(classify(transport,absent,expected).status,'fail');
+assert.equal(classify(transport,value,{...expected,message:'network failed'}).status,'fail');
+assert.equal(classify({},value,value).status,'pass');
+assert.equal(classify({},value,{type:'value',value:4}).status,'fail');
+console.log('result policy: all assertions passed');

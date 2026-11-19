@@ -1,0 +1,26 @@
+interface:
+  display_name: "Web Spider King"
+  short_description: "Web protocol research, JavaScript analysis and verified HTTP replay."
+  default_prompt: "Use $web-spider-king when you need to Web protocol reverse engineering: request provenance, JavaScript entry location, conservative AST restoration, local runtime contracts, Python HTTP replay and API field parity. Exclude mini-program, Android and iOS."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "claude"
+    - "generic"
+    - "vscode"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "metadata-adapter"
+    claude: "neutral-source-plus-adapter"
+    generic: "neutral-source"
+    vscode: "agent-skills-source-with-vscode-notes"

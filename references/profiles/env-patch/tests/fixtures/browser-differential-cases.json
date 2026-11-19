@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "bom/storage.js:0",
+    "module": "bom/storage.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "(localStorage.setItem('a',3),localStorage.getItem('a'))",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "3",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/storage.js:1",
+    "module": "bom/storage.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(localStorage.setItem('hasOwnProperty','x'),localStorage.setItem('__proto__','y'),[localStorage.getItem('hasOwnProperty'),localStorage.getItem('__proto__'),localStorage.length])",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": [
+      "x",
+      "y",
+      2
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/storage.js:2",
+    "module": "bom/storage.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(localStorage.setItem('',1),[localStorage.key(0),(localStorage.clear(),localStorage.length),sessionStorage.length])",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": [
+      "",
+      0,
+      0
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/document.js:0",
+    "module": "dom/document.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js"
+    ],
+    "kind": "basic",
+    "expression": "document.createElement('div').tagName",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "DIV",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/document.js:1",
+    "module": "dom/document.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js"
+    ],
+    "kind": "boundary",
+    "expression": "(document.cookie='a=1',document.cookie='b=x=y',document.cookie.split('; ').sort())",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": [
+      "a=1",
+      "b=x=y"
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/document.js:2",
+    "module": "dom/document.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(document.cookie='a=1',document.cookie='a=2',document.cookie='b=3',document.cookie='a=; Max-Age=0',document.cookie)",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "b=3",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/elements.js:0",
+    "module": "dom/elements.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "basic",
+    "expression": "document.createElement('input').tagName",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "INPUT",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/elements.js:1",
+    "module": "dom/elements.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "boundary",
+    "expression": "document.createElement('input').value",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/elements.js:2",
+    "module": "dom/elements.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const e=document.createElement('div');e.setAttribute('id','x');e.removeAttribute('id');return e.getAttribute('id')})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": null,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/event.js:0",
+    "module": "dom/event.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "new Event('x').type",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "x",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/event.js:1",
+    "module": "dom/event.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{const e=new Event('x');e.preventDefault();return e.defaultPrevented})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": false,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "dom/event.js:2",
+    "module": "dom/event.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{const t=new EventTarget();let n=0;const f=()=>n++;t.addEventListener('x',f);t.dispatchEvent(new Event('x'));t.removeEventListener('x',f);t.dispatchEvent(new Event('x'));return n})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 1,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/url.js:0",
+    "module": "webapi/url.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "new URLSearchParams('a=x=y&b=a+b').toString()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": "a=x%3Dy&b=a+b",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/url.js:1",
+    "module": "webapi/url.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{try{new URL('bad');return 'NO_THROW'}catch(e){return e.name}})()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": "TypeError",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/url.js:2",
+    "module": "webapi/url.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{const u=new URL('../b','http://example.invalid:80/a/c');const p=u.searchParams;p.set('q','a b');return [u.href,p===u.searchParams]})()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": [
+      "http://example.invalid/b?q=a+b",
+      true
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "encoding/textencoder.js:0",
+    "module": "encoding/textencoder.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "Array.from(new TextEncoder().encode('中😀'))",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": [
+      228,
+      184,
+      173,
+      240,
+      159,
+      152,
+      128
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "encoding/textencoder.js:1",
+    "module": "encoding/textencoder.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "[Array.from(new TextEncoder().encode()),Array.from(new TextEncoder().encode('\ud800'))]",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": [
+      [],
+      [
+        239,
+        191,
+        189
+      ]
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "encoding/textencoder.js:2",
+    "module": "encoding/textencoder.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{const d=new Uint8Array(2);const r=new TextEncoder().encodeInto('中',d);return [r.read,r.written,Array.from(d)]})()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": [
+      0,
+      0,
+      [
+        0,
+        0
+      ]
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "encoding/atob.js:0",
+    "module": "encoding/atob.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "btoa('abc')",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": "YWJj",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "encoding/atob.js:1",
+    "module": "encoding/atob.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{try{return atob('!')}catch(e){return e.name}})()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": "InvalidCharacterError",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "encoding/atob.js:2",
+    "module": "encoding/atob.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "atob(btoa('\u0000ÿ'))",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": "\u0000ÿ",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/blob.js:0",
+    "module": "webapi/blob.js",
+    "dependencies": [
+      "encoding/textencoder.js"
+    ],
+    "kind": "basic",
+    "expression": "new Blob(['abc']).size",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": 3,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/blob.js:1",
+    "module": "webapi/blob.js",
+    "dependencies": [
+      "encoding/textencoder.js"
+    ],
+    "kind": "boundary",
+    "expression": "await new Blob(['abc']).slice(0,0).text()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": "",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/blob.js:2",
+    "module": "webapi/blob.js",
+    "dependencies": [
+      "encoding/textencoder.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const f=new FormData();f.append('x','1');f.set('x','2');f.delete('x');return f.has('x')})()",
+    "prelude": "",
+    "expectedSource": "Node standard API reference (not browser)",
+    "expected": false,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/crypto.js:0",
+    "module": "bom/crypto.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "crypto.getRandomValues(new Uint8Array(4)).length",
+    "prelude": "",
+    "expectedSource": "Node webcrypto injected provider reference (not browser)",
+    "expected": 4,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/crypto.js:1",
+    "module": "bom/crypto.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{try{crypto.getRandomValues(new Float32Array(1));return 'NO_THROW'}catch(e){return e.name}})()",
+    "prelude": "",
+    "expectedSource": "Node webcrypto injected provider reference (not browser)",
+    "expected": "TypeMismatchError",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/crypto.js:2",
+    "module": "bom/crypto.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array()))).slice(0,4)",
+    "prelude": "",
+    "expectedSource": "Node webcrypto injected provider reference (not browser)",
+    "expected": [
+      227,
+      176,
+      196,
+      66
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/location.js:0",
+    "module": "bom/location.js",
+    "dependencies": [
+      "webapi/url.js"
+    ],
+    "kind": "basic",
+    "expression": "typeof location.href",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "string",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/location.js:1",
+    "module": "bom/location.js",
+    "dependencies": [
+      "webapi/url.js"
+    ],
+    "kind": "boundary",
+    "expression": "location.origin===location.protocol+'//'+location.host",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/location.js:2",
+    "module": "bom/location.js",
+    "dependencies": [
+      "webapi/url.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(location.hash='#x',location.hash)",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "#x",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/history.js:0",
+    "module": "bom/history.js",
+    "dependencies": [
+      "webapi/url.js",
+      "bom/location.js",
+      "dom/event.js"
+    ],
+    "kind": "basic",
+    "expression": "history.length>=1",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/history.js:1",
+    "module": "bom/history.js",
+    "dependencies": [
+      "webapi/url.js",
+      "bom/location.js",
+      "dom/event.js"
+    ],
+    "kind": "boundary",
+    "expression": "history.state",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": null,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/history.js:2",
+    "module": "bom/history.js",
+    "dependencies": [
+      "webapi/url.js",
+      "bom/location.js",
+      "dom/event.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(history.pushState({x:1},'', '/a'),history.replaceState({x:2},'', '/b'),history.state.x)",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 2,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/navigator.js:0",
+    "module": "bom/navigator.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "typeof navigator.userAgent",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "string",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/navigator.js:1",
+    "module": "bom/navigator.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "navigator.hardwareConcurrency>0",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/navigator.js:2",
+    "module": "bom/navigator.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "navigator.languages===navigator.languages",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/screen.js:0",
+    "module": "bom/screen.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "screen.width>0",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/screen.js:1",
+    "module": "bom/screen.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "screen.availWidth<=screen.width",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/screen.js:2",
+    "module": "bom/screen.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "screen.orientation===screen.orientation",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/window.js:0",
+    "module": "bom/window.js",
+    "dependencies": [
+      "bom/location.js"
+    ],
+    "kind": "basic",
+    "expression": "self===window",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/window.js:1",
+    "module": "bom/window.js",
+    "dependencies": [
+      "bom/location.js"
+    ],
+    "kind": "boundary",
+    "expression": "typeof innerWidth",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "number",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/window.js:2",
+    "module": "bom/window.js",
+    "dependencies": [
+      "bom/location.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(scrollTo(2,3),[scrollX,scrollY])",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": [
+      0,
+      0
+    ],
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/performance.js:0",
+    "module": "bom/performance.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "performance.now()>=0",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/performance.js:1",
+    "module": "bom/performance.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "performance.getEntriesByName('missing').length",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/performance.js:2",
+    "module": "bom/performance.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(performance.mark('x'),performance.clearMarks('x'),performance.getEntriesByName('x').length)",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/console.js:0",
+    "module": "bom/console.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "typeof console.log",
+    "prelude": "",
+    "expectedSource": "local API contract; output not a browser oracle",
+    "expected": "function",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/console.js:1",
+    "module": "bom/console.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(console.assert(false,'x'),true)",
+    "prelude": "",
+    "expectedSource": "local API contract; output not a browser oracle",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/console.js:2",
+    "module": "bom/console.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(console.time('x'),console.timeEnd('x'),console.count('x'),console.countReset('x'),true)",
+    "prelude": "",
+    "expectedSource": "local API contract; output not a browser oracle",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/observers.js:0",
+    "module": "bom/observers.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "basic",
+    "expression": "typeof MutationObserver",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "function",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/observers.js:1",
+    "module": "bom/observers.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "boundary",
+    "expression": "(()=>{const o=new MutationObserver(()=>{});return o.takeRecords().length})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "bom/observers.js:2",
+    "module": "bom/observers.js",
+    "dependencies": [
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const o=new MutationObserver(()=>{});o.observe(document.body,{childList:true});o.disconnect();return o.takeRecords().length})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "timer/timeout.js:0",
+    "module": "timer/timeout.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "(()=>{let n=0;setTimeout(()=>n++);return n})()",
+    "prelude": "",
+    "expectedSource": "local explicit timer-drain contract; native browser oracle needs async adaptation",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "timer/timeout.js:1",
+    "module": "timer/timeout.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{let n=0;const id=setTimeout(()=>n++);clearTimeout(id);__drainTimers__();return n})()",
+    "prelude": "",
+    "expectedSource": "local explicit timer-drain contract; native browser oracle needs async adaptation",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "timer/timeout.js:2",
+    "module": "timer/timeout.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{let n=0;setTimeout(()=>n++);__drainTimers__();__drainTimers__();return n})()",
+    "prelude": "",
+    "expectedSource": "local explicit timer-drain contract; native browser oracle needs async adaptation",
+    "expected": 1,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/fetch.js:0",
+    "module": "webapi/fetch.js",
+    "dependencies": [
+      "encoding/textencoder.js",
+      "webapi/blob.js",
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "basic",
+    "expression": "new Headers({'X-A':'1'}).get('x-a')",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "1",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/fetch.js:1",
+    "module": "webapi/fetch.js",
+    "dependencies": [
+      "encoding/textencoder.js",
+      "webapi/blob.js",
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "boundary",
+    "expression": "new Headers().get('missing')",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": null,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/fetch.js:2",
+    "module": "webapi/fetch.js",
+    "dependencies": [
+      "encoding/textencoder.js",
+      "webapi/blob.js",
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const a=new AbortController();a.abort();a.abort();return a.signal.aborted})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/network.js:0",
+    "module": "webapi/network.js",
+    "dependencies": [
+      "encoding/textencoder.js",
+      "webapi/blob.js",
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "basic",
+    "expression": "new Headers({'X-A':'1'}).get('x-a')",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "1",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/network.js:1",
+    "module": "webapi/network.js",
+    "dependencies": [
+      "encoding/textencoder.js",
+      "webapi/blob.js",
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "boundary",
+    "expression": "new Headers().get('missing')",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": null,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/network.js:2",
+    "module": "webapi/network.js",
+    "dependencies": [
+      "encoding/textencoder.js",
+      "webapi/blob.js",
+      "core/ProxyMonitor.js",
+      "dom/event.js",
+      "dom/document.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const a=new AbortController();a.abort();a.abort();return a.signal.aborted})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/xhr.js:0",
+    "module": "webapi/xhr.js",
+    "dependencies": [
+      "dom/event.js"
+    ],
+    "kind": "basic",
+    "expression": "new XMLHttpRequest().readyState",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/xhr.js:1",
+    "module": "webapi/xhr.js",
+    "dependencies": [
+      "dom/event.js"
+    ],
+    "kind": "boundary",
+    "expression": "new XMLHttpRequest().status",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/xhr.js:2",
+    "module": "webapi/xhr.js",
+    "dependencies": [
+      "dom/event.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const x=new XMLHttpRequest();x.open('GET','https://example.invalid/');x.abort();return x.readyState})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 1,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/runtime-contracts.js:0",
+    "module": "webapi/runtime-contracts.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "typeof MessageChannel",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": "function",
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/runtime-contracts.js:1",
+    "module": "webapi/runtime-contracts.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{const c=new MessageChannel();c.port1.close();c.port1.postMessage('x');return true})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": true,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "webapi/runtime-contracts.js:2",
+    "module": "webapi/runtime-contracts.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "await (async()=>{const c=new MessageChannel();let n=0;c.port2.onmessage=()=>n++;c.port1.postMessage('x');await Promise.resolve();c.port1.close();c.port2.close();return n})()",
+    "prelude": "",
+    "expectedSource": "contract (browser oracle pending)",
+    "expected": 0,
+    "browserValidation": "pending"
+  },
+  {
+    "id": "core/EnvMonitor.js:0",
+    "module": "core/EnvMonitor.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "typeof __EnvMonitor__.log",
+    "prelude": "",
+    "expectedSource": "local monitor contract (no native browser equivalent)",
+    "expected": "function",
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/EnvMonitor.js:1",
+    "module": "core/EnvMonitor.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "__EnvMonitor__.getUndefinedLogs().length",
+    "prelude": "",
+    "expectedSource": "local monitor contract (no native browser equivalent)",
+    "expected": 0,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/EnvMonitor.js:2",
+    "module": "core/EnvMonitor.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(__logUndefined__('x','test'),__EnvMonitor__.clearLogs(),__EnvMonitor__.getUndefinedLogs().length)",
+    "prelude": "",
+    "expectedSource": "local monitor contract (no native browser equivalent)",
+    "expected": 0,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/ProxyMonitor.js:0",
+    "module": "core/ProxyMonitor.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "[probe(o=>o),probe(o=>watch(o,'fixture'))]",
+    "prelude": "function probe(wrap){let reads=0;const marker={};const raw={get x(){reads++;return 7},method(){return this},boom(){throw marker}};const p=wrap(raw);const x=p.x;let sameError=false;try{p.boom()}catch(e){sameError=e===marker}return {reads,x,thisIsReceiver:p.method()===p,sameError,stableMethod:p.method===p.method}}",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": null,
+    "browserValidation": "custom API: baseline comparison, not native browser API",
+    "comparison": "pair-equality"
+  },
+  {
+    "id": "core/ProxyMonitor.js:1",
+    "module": "core/ProxyMonitor.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{const e={};const o={get x(){throw e}};const p=(o=>watch(o,'fixture'))(o);try{p.x;return false}catch(x){return x===e}})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/ProxyMonitor.js:2",
+    "module": "core/ProxyMonitor.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{const o={x:1};const p=(o=>watch(o,'fixture'))(o);p.x=2;delete p.x;return !('x' in o)})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/ProxyEnv.js:0",
+    "module": "core/ProxyEnv.js",
+    "dependencies": [
+      "core/ProxyMonitor.js"
+    ],
+    "kind": "basic",
+    "expression": "[probe(o=>o),probe(o=>watch(o,'fixture'))]",
+    "prelude": "function probe(wrap){let reads=0;const marker={};const raw={get x(){reads++;return 7},method(){return this},boom(){throw marker}};const p=wrap(raw);const x=p.x;let sameError=false;try{p.boom()}catch(e){sameError=e===marker}return {reads,x,thisIsReceiver:p.method()===p,sameError,stableMethod:p.method===p.method}}",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": null,
+    "browserValidation": "custom API: baseline comparison, not native browser API",
+    "comparison": "pair-equality"
+  },
+  {
+    "id": "core/ProxyEnv.js:1",
+    "module": "core/ProxyEnv.js",
+    "dependencies": [
+      "core/ProxyMonitor.js"
+    ],
+    "kind": "boundary",
+    "expression": "(()=>{const e={};const o={get x(){throw e}};const p=(o=>watch(o,'fixture'))(o);try{p.x;return false}catch(x){return x===e}})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/ProxyEnv.js:2",
+    "module": "core/ProxyEnv.js",
+    "dependencies": [
+      "core/ProxyMonitor.js"
+    ],
+    "kind": "lifecycle",
+    "expression": "(()=>{const o={x:1};const p=(o=>watch(o,'fixture'))(o);p.x=2;delete p.x;return !('x' in o)})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/MonitorSystem.js:0",
+    "module": "core/MonitorSystem.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "[probe(o=>o),probe(o=>__createMonitoredElement__(function(){return o},'fixture'))]",
+    "prelude": "function probe(wrap){let reads=0;const marker={};const raw={get x(){reads++;return 7},method(){return this},boom(){throw marker}};const p=wrap(raw);const x=p.x;let sameError=false;try{p.boom()}catch(e){sameError=e===marker}return {reads,x,thisIsReceiver:p.method()===p,sameError,stableMethod:p.method===p.method}}",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": null,
+    "browserValidation": "custom API: baseline comparison, not native browser API",
+    "comparison": "pair-equality"
+  },
+  {
+    "id": "core/MonitorSystem.js:1",
+    "module": "core/MonitorSystem.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{const e={};const o={get x(){throw e}};const p=(o=>__createMonitoredElement__(function(){return o},'fixture'))(o);try{p.x;return false}catch(x){return x===e}})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "core/MonitorSystem.js:2",
+    "module": "core/MonitorSystem.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{const o={x:1};const p=(o=>__createMonitoredElement__(function(){return o},'fixture'))(o);p.x=2;delete p.x;return !('x' in o)})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "scripts/env_core.js:0",
+    "module": "scripts/env_core.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "[probe(o=>o),probe(o=>__env__.monitor(o,'fixture'))]",
+    "prelude": "function probe(wrap){let reads=0;const marker={};const raw={get x(){reads++;return 7},method(){return this},boom(){throw marker}};const p=wrap(raw);const x=p.x;let sameError=false;try{p.boom()}catch(e){sameError=e===marker}return {reads,x,thisIsReceiver:p.method()===p,sameError,stableMethod:p.method===p.method}}",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": null,
+    "browserValidation": "custom API: baseline comparison, not native browser API",
+    "comparison": "pair-equality"
+  },
+  {
+    "id": "scripts/env_core.js:1",
+    "module": "scripts/env_core.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{const e={};const o={get x(){throw e}};const p=(o=>__env__.monitor(o,'fixture'))(o);try{p.x;return false}catch(x){return x===e}})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "scripts/env_core.js:2",
+    "module": "scripts/env_core.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{const o={x:1};const p=(o=>__env__.monitor(o,'fixture'))(o);p.x=2;delete p.x;return !('x' in o)})()",
+    "prelude": "",
+    "expectedSource": "unwrapped ECMAScript baseline (not browser)",
+    "expected": true,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "scripts/webpack_runtime.js:0",
+    "module": "scripts/webpack_runtime.js",
+    "dependencies": [],
+    "kind": "basic",
+    "expression": "(__webpack_modules__.x=(m)=>{m.exports=3},__webpack_require__('x'))",
+    "prelude": "",
+    "expectedSource": "local webpack contract (not browser)",
+    "expected": 3,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "scripts/webpack_runtime.js:1",
+    "module": "scripts/webpack_runtime.js",
+    "dependencies": [],
+    "kind": "boundary",
+    "expression": "(()=>{let n=0;for(let i=0;i<2;i++)try{__webpack_require__('missing')}catch(e){n++}return n})()",
+    "prelude": "",
+    "expectedSource": "local webpack contract (not browser)",
+    "expected": 2,
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  },
+  {
+    "id": "scripts/webpack_runtime.js:2",
+    "module": "scripts/webpack_runtime.js",
+    "dependencies": [],
+    "kind": "lifecycle",
+    "expression": "(()=>{let n=0;__webpack_modules__.x=m=>{n++;m.exports={}};return [__webpack_require__('x')===__webpack_require__('x'),n]})()",
+    "prelude": "",
+    "expectedSource": "local webpack contract (not browser)",
+    "expected": [
+      true,
+      1
+    ],
+    "browserValidation": "custom API: baseline comparison, not native browser API"
+  }
+]
