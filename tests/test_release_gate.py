@@ -77,7 +77,7 @@ class ReleaseGateTests(unittest.TestCase):
                     browser = 'scripts/v3_e2e_browser.py' in command
                     return subprocess.CompletedProcess(command, code if browser else 0, '')
                 with patch('release_gate.preflight', return_value=[]), patch('release_gate.run', side_effect=fake_run):
-                    result = gate(p, browser_binary='/fixture/browser', browser_kind='cloak')
+                    result = gate(p, browser_binary='/fixture/browser', browser_kind='patchright')
                 self.assertEqual(result['status'], 'failed')
                 self.assertEqual(result['browser_status'], 'failed')
                 self.assertEqual(len(result['jobs']), 4)
@@ -92,13 +92,13 @@ class ReleaseGateTests(unittest.TestCase):
                     (output / 'report.json').write_text(json.dumps({'status': 'PASS'}))
                 return subprocess.CompletedProcess(command, 0, '')
             with patch('release_gate.preflight', return_value=[]), patch('release_gate.run', side_effect=fake_run):
-                result = gate(p, browser_binary='/fixture/browser', browser_kind='cloak')
+                result = gate(p, browser_binary='/fixture/browser', browser_kind='patchright')
                 offline = gate(p)
             self.assertEqual(result['status'], 'passed')
             self.assertEqual(result['verification_scope'], 'offline+browser')
             self.assertEqual(offline['browser_status'], 'not_requested')
             self.assertEqual(offline['verification_scope'], 'offline')
-            self.assertEqual(gate(p, browser_kind='cloak')['status'], 'failed')
+            self.assertEqual(gate(p, browser_kind='patchright')['status'], 'failed')
 
 if __name__ == '__main__':
     unittest.main()

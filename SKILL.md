@@ -7,7 +7,7 @@ description: "Web 协议逆向、请求签名入口定位、JavaScript Hook 证�
 
 ## 目标和边界
 
-独立完成 Web 协议研究与有证据的复现；不加载、调用或转交其他 Skill，不递归委派。研究与业务框架解耦。浏览器只用于观察、采证、调试和对照，固定 CloakBrowser；不可用则报告缺口，继续可完成的离线工作，不切换浏览器。不要新增未批准的绕过、反检测、验证码或身份伪装功能。
+独立完成 Web 协议研究与有证据的复现；不加载、调用或转交其他 Skill，不递归委派。研究与业务框架解耦。浏览器只用于观察、采证、调试和对照；宿主二选一（camoufox-reverse-mcp 或 patchright，见 [浏览器宿主选择](references/browser-host-selection.md)），选定后固定该宿主，不可用则报告缺口，继续可完成的离线工作，不切换浏览器。不要新增未批准的绕过、反检测、验证码或身份伪装功能。
 
 本地独立成品的运行覆盖与公开分发状态见 [发布边界](references/release-boundaries.md)。资源存在不等于已验证；[详细执行手册](references/protocol-core.md) 自包含提供决策、阶段、生命周期、交付和报告规则，按需资源见 [资源目录](references/resource-index.md)。
 

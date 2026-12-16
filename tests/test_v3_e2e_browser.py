@@ -70,8 +70,8 @@ class BrowserTests(unittest.TestCase):
             self.stage('import subprocess,sys,time; subprocess.Popen([sys.executable,"-c","import time; time.sleep(60)"]); time.sleep(60)', timeout=.3)
 
     def test_identity_records_actual_binary_not_ua(self):
-        result = v3.browser_identity(sys.executable, 'cloakbrowser', os.environ)
-        self.assertEqual(result['browser_kind'], 'cloakbrowser')
+        result = v3.browser_identity(sys.executable, 'camoufox-mcp', os.environ)
+        self.assertEqual(result['browser_kind'], 'camoufox-mcp')
         self.assertEqual(result['browser_path'], str(Path(sys.executable).resolve()))
         self.assertEqual(result['browser_sha256'], hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest())
         self.assertIn('Python', result['browser_version'])

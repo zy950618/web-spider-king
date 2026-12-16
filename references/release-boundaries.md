@@ -2,7 +2,7 @@
 
 独立本地 Skill：内部方法、代码、模板和测试均随包提供，不需要安装任何其他 Skill。资源存在不等于运行能力已验证。部分来源公开再分发权限未知；不阻止本地复制和测试。必要许可保存在 LICENSES 与 NOTICE.md，既有许可不扩张覆盖其他来源。
 
-必要依赖：Python 3.10+，Node.js；AST 需要 profile package.json 与锁文件指定的 Babel 依赖。浏览器研究需要实际挂载的 CloakBrowser MCP，按当前 schema 调用；离线研究无需浏览器。工具引擎不内嵌于本包。
+ 必要依赖：Python 3.10+，Node.js；AST 需要 profile package.json 与锁文件指定的 Babel 依赖。浏览器研究需要实际挂载的宿主 A（camoufox-reverse-mcp）MCP，按当前 schema 调用；离线研究无需浏览器。工具引擎不内嵌于本包。
 
 已验证子集包括 Python 合同与字段测试、Hook 回归、环境基础套件、真实 crypto provider、保守 AST、本地协议实验及负控。独立上下文12题行为问答首轮11题通过，工具环境恢复题修订后单独复测通过；问答不是目标代码执行。通用结构校验和generic conformance通过，不代表所有平台宿主均已安装验证。
 

@@ -42,31 +42,33 @@ The candidate must be trusted source: executing its tests is not a sandbox.
 
 [CI configuration](.github/workflows/package.yml) targets only Ubuntu with Node 22
 and Python 3.12. Configuration and local entry verification are not remote execution;
-no remote workflow or runtime matrix has been run for this delivery. Direct CloakBrowser
-loopback verification passed twice and Chrome once, each with one positive and four
-negative controls. 191 model-task execution and third-party acceptance remain unverified.
+no remote workflow or runtime matrix has been run for this delivery. Direct loopback
+verification of the retired browser host passed twice and Chrome once, each with one
+positive and four negative controls; the current host candidates camoufox-reverse-mcp
+and patchright have not been re-verified for this delivery. 191 model-task execution
+and third-party acceptance remain unverified.
 
 Node vm is not a security boundary for untrusted code. The environment composition
 runs trusted fixtures only. The ast-specialization deobfuscate_target.js reference is
 a task-generated artifact, not a missing bundled utility. The frozen 191-task content
-and digest are unchanged.
+is unchanged; its contract digest was recomputed after the browser-host rename only.
 
 V3 derives from the exact evaluated V2 archive with SHA-256
 `cd93f4238f08b80cba17f0d200093a3dc870a7bc37e5c8e6320bfc36ac60f79f`.
 The historical v1 inventory is retained, not substituted for the V2 repair baseline.
 Reproduce the bounded browser test with Python 3.12:
-`python3.12 -B "$SKILL_ROOT/scripts/v3_e2e_browser.py" --chrome "$CLOAK_BINARY" --browser-kind cloakbrowser --output "$PI_SCRATCH_DIR/new-v3-e2e"`.
+`python3.12 -B "$SKILL_ROOT/scripts/v3_e2e_browser.py" --chrome "$BROWSER_BINARY" --browser-kind patchright --output "$PI_SCRATCH_DIR/new-v3-e2e"`.
 The output directory must not exist. The current lifecycle uses POSIX process groups
 and was tested on macOS; Windows support is not claimed.
 This tests generated-client transport and browser state handoff, not external-site collection.
 
-For browser-required acceptance, add `--browser-binary "$CLOAK_BINARY" --browser-kind cloakbrowser`
+For browser-required acceptance, add `--browser-binary "$BROWSER_BINARY" --browser-kind patchright`
 to build_release.py or release_gate.py. This executes the browser test from the extracted
 candidate; timeout, nonzero exit or missing PASS evidence blocks acceptance. Reports
 explicitly distinguish offline from offline+browser. Omitting the options does not
 claim browser coverage. No browser binary is bundled or silently installed.
 
-The current Cloak CLI printed DOM without exiting even for a minimal page. The skill's
+The retired browser CLI printed DOM without exiting even for a minimal page. The skill's
 previous script incorrectly equated CLI exit with page completion. It now requires a
 server-verified page callback and cleans its owned process group, retaining the 45s
 completion deadline. This is a script compatibility fix, not a Chromium patch.

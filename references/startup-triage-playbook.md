@@ -29,7 +29,7 @@ Complete these four checks first:
 2. environment and tool sanity
    - run `scripts/check_reverse_env.py --project-root <project>` when local execution is available; fingerprint only explicitly selected public helper lockfiles with repeatable `--helper-lockfile <path>` arguments
    - treat project `.venv` coherence as advisory by default; add `--require-project-venv` only when the user or bound project makes that environment a hard gate
-   - confirm required CloakBrowser tools via registry/schema or non-target health checks; capability checking must not open the target twice
+    - confirm required host A (camoufox-reverse-mcp) tools via registry/schema or non-target health checks; capability checking must not open the target twice
    - record a capability snapshot: required browser families, optional passive wire-store / wire-visibility / ENV families when relevant, optional `silent_backend=available|absent`, required methods present, optional methods present, selected fallbacks, configured browser mode (`launch`/`attach`/`unavailable`), debuggable endpoint known or not, and blockers
    - for web `live-target`, do not place both browser tool families in one parallel tool batch
    - grant one TARGET_ACTIVE owner; baseline then trace on the same host. Record launch versus attach; select the existing page, and finish the evidence handoff before any backend change.
@@ -53,7 +53,7 @@ Choose an evidence role from the capability snapshot, not from a vendor label. R
 
 | Evidence role | Use it for | Minimum proof | Capability-aware limit or fallback |
 |---|---|---|---|
-| `fingerprint-baseline` | Risk, interaction, renderer state or observer effect can change the sample | untouched request/response, redirects, page state, actual host configuration, session inventory | CloakBrowser only; incompatible host means an explicit role gap |
+ | `fingerprint-baseline` | Risk, interaction, renderer state or observer effect can change the sample | untouched request/response, redirects, page state, actual host configuration, session inventory | selected host only; incompatible host means an explicit role gap |
 | `debugger-trace` | Initiator, source, call-frame, argument, return-value, canonical-mutation, or silent-value boundary evidence | correlate one wire request with its caller/mutation boundary, and/or a `fixed_input_ready` silent-value card | use `js-reverse` when attach exists; use `silent-value-capture` on upgrade triggers or when attach is missing but a backend is available; gaps alone do not complete the role |
 | `cdp-bridge` | Network, Runtime, or Debugger evidence inside an already active target-compatible environment | record how the endpoint was obtained, which protocol domains are available, and how events correlate to the baseline | optional and conditional on an explicitly exposed, authorized connection; never guess a port, profile, launch method, or MCP helper |
 
@@ -96,7 +96,7 @@ particular client library is never a universal exception trigger by itself.
 For every fresh web `live-target` outside the strict transport-only direct-endpoint exception, these roles supplement rather than replace the required first passes: collect the judged `fingerprint-baseline`, complete a `sequential handoff`, then collect `debugger-trace` evidence when attach is available. A typical role flow is:
 
 ```text
-baseline host: the configured CloakBrowser, with actual launch/attach mode recorded
+ baseline host: the selected host, with actual launch/attach mode recorded
   -> optional `cdp-bridge` while the same owner remains TARGET_ACTIVE
   -> evidence checkpoint
   -> continue trace on that same host; select the existing page rather than launching another browser

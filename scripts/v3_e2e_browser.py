@@ -60,7 +60,7 @@ def stop_browser(process):
 
 
 def browser_identity(executable, kind, env):
-    if kind not in ('chrome', 'cloakbrowser', 'unspecified'):
+    if kind not in ('chrome', 'camoufox-mcp', 'patchright', 'unspecified'):
         raise ValueError('Unknown browser kind: ' + kind)
     path = Path(shutil.which(executable) or executable).resolve(strict=True)
     digest_state = hashlib.sha256()
@@ -85,7 +85,7 @@ def browser_identity(executable, kind, env):
 
 
 def browser_stage(command, output, env, complete, timeout=45):
-    # A completed page and a CLI process exiting are different events. Cloak's
+    # A completed page and a CLI process exiting are different events. The
     # dump-dom prints the DOM but remains alive beyond the CLI deadline.
     with (output / 'browser.stdout.log').open('w') as stdout, \
             (output / 'browser.stderr.log').open('w') as stderr:
@@ -283,7 +283,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True,
                         help='New directory inside session scratch (must not exist)')
     parser.add_argument('--chrome', default='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-    parser.add_argument('--browser-kind', choices=('chrome', 'cloakbrowser', 'unspecified'),
+    parser.add_argument('--browser-kind', choices=('chrome', 'camoufox-mcp', 'patchright', 'unspecified'),
                         default='unspecified', help='Explicit engine label; never inferred from User-Agent')
     args = parser.parse_args()
     sys.dont_write_bytecode = True

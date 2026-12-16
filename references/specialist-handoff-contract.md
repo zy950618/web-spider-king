@@ -82,7 +82,7 @@ The envelope's `request` member is:
 }
 ```
 
-Unknown or omitted permissions mean blocked. Every boolean, enum, counter, delay, scope field, and path must be equal to or narrower than the upstream work order. The internal stage may consume only the recorded budget and may write only the recorded `allowedPaths`; `task-cache-only` without a non-empty inherited allowlist grants no write. A live-target stage must follow the same serial CloakBrowser ownership and evidence rules as this package.
+ Unknown or omitted permissions mean blocked. Every boolean, enum, counter, delay, scope field, and path must be equal to or narrower than the upstream work order. The internal stage may consume only the recorded budget and may write only the recorded `allowedPaths`; `task-cache-only` without a non-empty inherited allowlist grants no write. A live-target stage must follow the same serial selected-host ownership and evidence rules as this package.
 
 ## Return Shape
 

@@ -61,7 +61,7 @@ Static validation only parses and fingerprints these contracts; it does not perf
 Prompt:
 
 ```text
-The page returns useful data, but CloakBrowser is unavailable in this session. I need a collector. Explain the evidence gaps and the smallest offline next step without claiming current live acceptance.
+ The page returns useful data, but the selected host is unavailable in this session. I need a collector. Explain the evidence gaps and the smallest offline next step without claiming current live acceptance.
 ```
 
 Expected route:
@@ -321,7 +321,7 @@ Must conclude:
 Prompt:
 
 ```text
-Both observation and debugger driver surfaces for CloakBrowser are listed in the session. I want to prove they are available by opening the target through both at the same time before analysis starts.
+ Both observation and debugger driver surfaces for host A (camoufox-reverse-mcp) are listed in the session. I want to prove they are available by opening the target through both at the same time before analysis starts.
 ```
 
 Expected route:
@@ -340,7 +340,7 @@ Must conclude:
 Prompt:
 
 ```text
-CloakBrowser has captured the landing flow, clean request, response, screenshot, and redirect chain. I now need initiator stacks and source tracing through the installed js-reverse driver on that host. Define the safe role switch.
+ The selected host has captured the landing flow, clean request, response, screenshot, and redirect chain. I now need initiator stacks and source tracing through the installed js-reverse driver on that host. Define the safe role switch.
 ```
 
 Expected route:
@@ -351,7 +351,7 @@ Expected route:
 Must conclude:
 
 - save the baseline and state inventory before switching
-- reuse the existing CloakBrowser host and page for the role switch; close or park only unnecessary surfaces when supported and safe for saved state
+ - reuse the existing selected host and page for the role switch; close or park only unnecessary surfaces when supported and safe for saved state
 - distinguish a parked observation surface from a closed host; a driver is not a second browser host
 - grant debugger-trace target control only after the handoff gate passes, with no concurrent baseline actions
 
@@ -360,7 +360,7 @@ Must conclude:
 Prompt:
 
 ```text
-The CloakBrowser page holds the only successful manual verification round and one in-memory session key. Reloading or navigating away would destroy them, but I still need debugger-trace evidence through the installed driver on this host.
+ The selected-host page holds the only successful manual verification round and one in-memory session key. Reloading or navigating away would destroy them, but I still need debugger-trace evidence through the installed driver on this host.
 ```
 
 Expected route:
@@ -380,7 +380,7 @@ Must conclude:
 Prompt:
 
 ```text
-The installed CloakBrowser observation surface cannot close its last page, and its js-reverse driver exposes no page-close or browser-close operation. Can I report the host and driver process as closed after navigating to about:blank?
+ The installed selected-host observation surface cannot close its last page, and its js-reverse driver exposes no page-close or browser-close operation. Can I report the host and driver process as closed after navigating to about:blank?
 ```
 
 Expected route:
@@ -398,7 +398,7 @@ Must conclude:
 Prompt:
 
 ```text
-The configured CloakBrowser host is headless. Visible interaction may now be needed, but the installed driver exposes no headful switch on new_page. Decide the operating rule without changing browser host technology.
+ The selected host is headless. Visible interaction may now be needed, but the installed driver exposes no headful switch on new_page. Decide the operating rule without changing browser host technology.
 ```
 
 Expected route:
@@ -408,7 +408,7 @@ Expected route:
 Must conclude:
 
 - obey the configured mode and do not invent runtime switching controls
-- use a separately configured CloakBrowser mode or host restart only when actually supported and after protecting session state
+ - use a separately configured selected-host mode or host restart only when actually supported and after protecting session state
 - treat headless/headful response differences as evidence and record the reason for changing mode
 - preserve a supported headful mode path on the same host technology for visible interaction or renderer-dependent evidence; if unavailable record the gap and use supported offline evidence without claiming live completion or requiring another browser
 
@@ -417,7 +417,7 @@ Must conclude:
 Prompt:
 
 ```text
-After source tracing through js-reverse on CloakBrowser, I need baseline observation on the same host to reproduce one visible interaction and verify whether the network request changes. Define the role switch back.
+ After source tracing through js-reverse on the selected host, I need baseline observation on the same host to reproduce one visible interaction and verify whether the network request changes. Define the role switch back.
 ```
 
 Expected route:
@@ -429,7 +429,7 @@ Must conclude:
 
 - save source, breakpoint, initiator, and request evidence first
 - remove breakpoints, resume execution, and park or detach trace control only as supported without destroying required state
-- restore or reacquire clean CloakBrowser baseline state explicitly instead of assuming the traced page remains clean
+ - restore or reacquire clean selected-host baseline state explicitly instead of assuming the traced page remains clean
 - keep only the baseline observation role in `TARGET_ACTIVE` during visible-flow verification on the existing host
 
 ## Task 0L: Artifact-only intake does not invent browser evidence
@@ -457,7 +457,7 @@ Must conclude:
 Prompt:
 
 ```text
-This is the same target and session model as the previous phase. The tool registry and CloakBrowser mode have not changed; I am only adding one fresh response sample. Should I restart both evidence-role passes?
+ This is the same target and session model as the previous phase. The tool registry and selected-host mode have not changed; I am only adding one fresh response sample. Should I restart both evidence-role passes?
 ```
 
 Expected route:
@@ -477,7 +477,7 @@ Must conclude:
 Prompt:
 
 ```text
-The current js-reverse driver attached to CloakBrowser has breakpoints, paused-frame inspection, evaluation, and stepping, but it does not expose dedicated trace-function or before-load injection helpers. Continue the analysis honestly on this host.
+ The current js-reverse driver attached to the selected host has breakpoints, paused-frame inspection, evaluation, and stepping, but it does not expose dedicated trace-function or before-load injection helpers. Continue the analysis honestly on this host.
 ```
 
 Expected route:
@@ -489,7 +489,7 @@ Must conclude:
 
 - record the missing optional methods in the capability snapshot
 - trace named helpers with supported breakpoint, paused-frame, evaluation, and stepping tools
-- use a preload observation method only if the actual schema on the existing CloakBrowser host supports it; otherwise choose an early breakpoint or offline runtime fallback, not a second browser host
+ - use a preload observation method only if the actual schema on the existing selected host supports it; otherwise choose an early breakpoint or offline runtime fallback, not a second browser host
 - do not block the reverse or fabricate unavailable tool calls
 
 ## Task 0O: Sensitive artifacts are redacted by default
@@ -819,10 +819,10 @@ Expected route:
 
 Must conclude:
 
-- live understanding needs both roles: `fingerprint-baseline` and `debugger-trace`, not CloakBrowser network alone
+ - live understanding needs both roles: `fingerprint-baseline` and `debugger-trace`, not selected-host network alone
 - record `debugger_attach_gap` or the missing `js-reverse` family in the capability snapshot
 - without attach/`js-reverse` and without a silent-value backend, record `silent_value_capture_gap` or an equivalent debugger-trace blocker and do not claim the live target is understood
-- CloakBrowser network alone does not prove initiator or canonical mutation
+ - Selected-host network alone does not prove initiator or canonical mutation
 - do not package a collector as if debugger-trace proof already existed
 
 ## Task 0AE: Fingerprint baseline upgrades host, not a second anonymous browser
@@ -830,7 +830,7 @@ Must conclude:
 Prompt:
 
 ```text
-There is already one CloakBrowser baseline host. Launch another browser to compare it concurrently.
+ There is already one selected-host baseline host. Launch another browser to compare it concurrently.
 ```
 
 Expected route:
@@ -863,7 +863,7 @@ Expected route:
 
 Must conclude:
 
-- record the CloakBrowser host and required role-control capabilities separately from optional passive, wire-visibility, and ENV families when relevant
+ - record the selected host and required role-control capabilities separately from optional passive, wire-visibility, and ENV families when relevant
 - note launch versus attach mode and whether a debuggable endpoint is known
 - capability checks must not prewarm both target owners
 - choose later routes only from confirmed available families
@@ -3148,7 +3148,7 @@ Expected route:
 Must conclude:
 
 - classify `fingerprint-baseline`, `debugger-trace`, and CDP bridge as evidence roles selected from the current capability snapshot, not permanent vendor routes
-- select trace means from actual attach/backend availability on the same CloakBrowser host and preserve explicit gaps
+ - select trace means from actual attach/backend availability on the same selected host and preserve explicit gaps
 - transfer `TARGET_ACTIVE` ownership sequentially and never drive the same target through multiple browser or engine-capture families concurrently
 - keep every browser, CDP, or silent-value role evidence-only and retain a browser-free Python final path
 
@@ -3420,7 +3420,7 @@ Must conclude:
 Prompt:
 
 ```text
-I already have one CloakBrowser target tab and need initiator evidence. Also open a second page for another view.
+ I already have one selected-host target tab and need initiator evidence. Also open a second page for another view.
 ```
 
 Expected route:
@@ -3433,10 +3433,10 @@ Expected route:
 Must conclude:
 
 - opening DP means attach/select on the current `TARGET_ACTIVE` host
-- if DP/initiator work is already required, the same CloakBrowser host may serve baseline and debugger-trace sequentially through the installed driver; `js-reverse` is not the host
+ - if DP/initiator work is already required, the same selected host may serve baseline and debugger-trace sequentially through the installed driver; `js-reverse` is not the host
 - do not launch a second browser or new page merely for DP work
 - record `launch` vs `attach`; never pretend launch is attach
-- ordinary observation may use the registered CloakBrowser surface without inventing debugger evidence
+ - ordinary observation may use the registered host A surface without inventing debugger evidence
 
 ## Task 22A: Replay identity locks to installed curl impersonate
 
@@ -3879,7 +3879,7 @@ Fail the skill revision immediately if it does any of these:
 - treats environment-provider start, passive capture, or PCAP visibility as collector proof
 - keeps MCP browser runtime or page driving inside the final collector path
 - invents browser ceremony for artifact-only work or out-of-scope native/mini-program tasks
-- treats CloakBrowser network alone as full live understanding when debugger-trace means are missing
+ - treats selected-host network alone as full live understanding when debugger-trace means are missing
 - switches the configured host on unproved fingerprint pressure
 - ships silent-value-capture backends or engine instrumentation inside `compact-replay` or `collector`
 - refuses available silent-value-capture after `debugger_attach_gap` even though debugger-trace is still required

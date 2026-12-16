@@ -19,7 +19,7 @@ try {
  if(typeof chromium?.launchPersistentContext!=='function')throw new Error('Module does not export chromium.launchPersistentContext');
 }catch(cause){throw new Error('Browser dependency unavailable: set HOOK_BROWSER_PACKAGE to the dependency package.json and optionally HOOK_BROWSER_MODULE (default patchright). Browser tests never skip.',{cause});}
 const binary=process.env.HOOK_BROWSER_EXECUTABLE;
-if(!binary || !path.isAbsolute(binary) || !fs.existsSync(binary))throw new Error('Set HOOK_BROWSER_EXECUTABLE to an absolute installed Cloak Chromium executable path. Browser tests never skip.');
+if(!binary || !path.isAbsolute(binary) || !fs.existsSync(binary))throw new Error('Set HOOK_BROWSER_EXECUTABLE to an absolute installed Chromium executable path for the selected host. Browser tests never skip.');
 const scratch=path.resolve(os.tmpdir());
 fs.mkdirSync(scratch,{recursive:true});
 const out=process.env.HOOK_BROWSER_REPORT_DIR?path.resolve(process.env.HOOK_BROWSER_REPORT_DIR):fs.mkdtempSync(path.join(scratch,'env-browser-report-'));

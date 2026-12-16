@@ -105,7 +105,7 @@ class ValidatorTests(unittest.TestCase):
         path.write_text(path.read_text().replace('不切换浏览器', '禁止切换浏览器')
                         .replace('离线任务不强制开浏览器', '离线任务无需启动浏览器'))
         path = self.root / 'references/tool-contract.md'
-        path.write_text(path.read_text() + '\n底层 Playwright 是 CloakBrowser 驱动依赖；本地 Node/WASM helper 允许用于纯计算。\n')
+        path.write_text(path.read_text() + '\n底层 Patchright 可作宿主 B 的实现，宿主 A 的 Playwright 系驱动只作依赖；本地 Node/WASM helper 允许用于纯计算。\n')
         self.assertEqual(validate_skill.check(self.root)['errors'], [])
 
     def test_forward_execution_import_rejected(self):

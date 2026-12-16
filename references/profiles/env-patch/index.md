@@ -160,7 +160,7 @@ Hook 型 SDK 的常见顺序是：`env -> fake transport -> target JS -> capture
 1. 一条复现链选择一个 baseline，不混拼 UA、Cookie、storage、screen、canvas 或 TLS 来源。
 2. 记录 URL、时间、session、未采集字段和输出路径。
 3. 原始快照只写任务目录，不进入公开 case。
-4. If baseline is rejected, capture the failure through the registered CloakBrowser surface, classify the first divergence and preserve an explicit blocker; do not invoke another Skill or switch browsers.
+ 4. If baseline is rejected, capture the failure through the registered host A surface, classify the first divergence and preserve an explicit blocker; do not invoke another Skill or switch browsers.
 
 🔴 CHECKPOINT：写入 seed 前声明唯一 baseline、session 关联和目标 patch；来源冲突时先停。
 

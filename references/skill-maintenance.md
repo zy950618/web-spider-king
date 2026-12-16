@@ -15,7 +15,7 @@
 
 规则由 `scripts/_validator_rules.py` 绑定到实际 SKILL、protocol-core、execution-contract、runtime-policy、tool-contract 与 forward 手册的指定章节。检查完整规范子句及否定方向，忽略注释和示例代码；不是任意关键词计数，也不是自然语言语义证明。允许空白/大小写/反引号变化和显式登记的等价措辞。新的同义改写需人工复核并扩充正向测试，禁止为消除报错而删除规则。
 
-覆盖 Web 范围、独立执行、CloakBrowser-only/缺口不换宿主、离线不强制浏览器、当前工具注册/schema、同轮证据、动态状态及 Cookie 来源/缺失/出站/lifecycle、Python HTTP 与 browser-free 交付、假成功拒绝。Playwright/Patchright 作为 CloakBrowser 底层驱动、本地 JS/WASM 纯计算仍允许；旧 Chrome/Camoufox 双宿主不是本包约束。
+ 覆盖 Web 范围、独立执行、仅选定宿主/缺口不换宿主、离线不强制浏览器、当前工具注册/schema、同轮证据、动态状态及 Cookie 来源/缺失/出站/lifecycle、Python HTTP 与 browser-free 交付、假成功拒绝。宿主二选一：patchright 直接作为宿主，或 camoufox-reverse-mcp 驱动 Camoufox 作为宿主；本地 JS/WASM 纯计算仍允许。选定宿主后不切换浏览器，也不引入第三个浏览器。
 
 题库通过已有 `_suite_contract` 解析/规范化摘要接口核对 191 项与已审摘要（包括 Failure signals），检查完整性、重复和路由。forward 检查沿用 `forward_test_report.py` 的当前常量与函数接口，并静态拒绝直接网络/执行入口；不执行候选副本代码。实际报告仍需在包外调用 `scripts/forward_test_report.py`，独立 runner/reviewer 的来源可信性不由静态验证器证明。
 

@@ -26,7 +26,7 @@ Map installed MCP families onto existing Spider King concepts:
 - intake: `live-target`, `artifact-only`, `continuation`
 - evidence roles: `fingerprint-baseline`, `debugger-trace`, `cdp-bridge`
 - debugger-trace means: default `js-reverse` when attach exists; `silent-value-capture` is a first-class alternate/upgrade means (including no-attach when a backend is available)
-- baseline host: CloakBrowser only; unavailable host is an explicit live-evidence gap
+ - baseline host: selected host only; unavailable host is an explicit live-evidence gap
 - route owners: `evidence-reuse`, `chromium-recon`, `browser-hook`, `static-ast`, `env-patch`, `transport`, `verifier`, `pure-python-rebuild`, `python-collector`
 - browser ownership: single `TARGET_ACTIVE` family with sequential handoff
 
@@ -42,7 +42,7 @@ Choose the path from signals. Do not open a tool family first and invent the rea
 | 1 | HAR / request / JS / WASM / fixed vectors suffice and no fresh live acceptance is needed | `artifact-only`; no browser ceremony |
 | 2 | Bare URL, or current page/endpoint/session proof is required | `live-target` |
 | 3 | Same target, env, and goal continue | `continuation`; reuse gate; reopen only changed surfaces |
-| 4 | Current page evidence needed, ordinary baseline | CloakBrowser clean baseline before instrumentation |
+ | 4 | Current page evidence needed, ordinary baseline | Selected host clean baseline before instrumentation |
 | 5 | Clean baseline rejected | Preserve same-round failure; diagnose first divergence, do not switch browsers |
 | 6 | Candidate business request found and mutation/initiator needed, or the user asked to open DP | one host: `js-reverse` may own baseline + debugger-trace; attach/select the current page; do not launch a second Chrome |
 | 7 | Baseline succeeded but no debug attach surface, or MCP `select_page`/attach times out | record `debugger_attach_gap`; harvest scripts over ordinary HTTP; if silent backend available, continue via `silent-value-capture`; else offline |
@@ -58,19 +58,19 @@ Baseline-divergence signals (preserve evidence and classify; never switch the fi
 - user requires anti-detect or managed profile
 - prior same-family evidence that a managed host is required
 
-When uncertain, preserve the configured CloakBrowser host and record what is unknown; do not infer a need for a different host.
+ When uncertain, preserve the selected host and record what is unknown; do not infer a need for a different host.
 If DP/initiator work is required, keep one host owner for baseline and trace. Record launch/attach/unavailable and installed transport backend capabilities; do not fabricate attach or transport parity.
 
 ## Role binding
 
 | Role or surface | Preferred means | Alternate means | Concurrent rule |
 |---|---|---|---|
-| `fingerprint-baseline` ACTIVE | CloakBrowser clean flow | unavailable → explicit role gap | one browser ACTIVE owner |
+ | `fingerprint-baseline` ACTIVE | Selected host clean flow | unavailable → explicit role gap | one browser ACTIVE owner |
 | `debugger-trace` ACTIVE | same-host initiator/mutation evidence | correlated silent-value cards only if an actual compatible backend exists | one TARGET_ACTIVE; no collector runtime dependency |
 | `cdp-bridge` | attach/debug endpoint under current ACTIVE owner | same | never a third parallel owner |
 | passive wire-store | `reqable`, HAR files, saved `network.jsonl` | same | may coexist with ACTIVE |
 | wire-visibility | `WireMCP`, PCAP files | same | optional; does not prove signers |
-| ENV / host provider | configured CloakBrowser host | no alternate browser | prepares evidence host only |
+ | ENV / host provider | selected host | no alternate browser | prepares evidence host only |
 | offline routes | static-ast, env-patch, pure-python rebuild | same | no browser MCP required |
 
 Host preparation is an ENV surface, not debugger evidence or a collector runtime.
@@ -84,7 +84,7 @@ Default web live path when the user needs fresh page or endpoint evidence:
 ```text
 capability snapshot (no dual target prewarm; record launch|attach|unavailable, curl impersonate max chrome, silent_backend)
   -> Auto Judge: intake + fingerprint-pressure + attach + silent_backend
-  -> open/attach only the configured CloakBrowser host when live evidence is needed
+   -> open/attach only the selected host when live evidence is needed
   -> fingerprint-baseline TARGET_ACTIVE:
        clean baseline: real business request, response and session inventory before broad hooks
        DP already required: js-reverse owns baseline + debugger-trace on one host; do not launch a second Chrome
@@ -112,10 +112,10 @@ Do not place baseline-host actions and debugger-trace target actions (`js-revers
 |---|---|---|---|
 | HAR, request text, cookie/token sample, or reqable history; explain or draft replay | `artifact-only` + `evidence-reuse` | none | reqable / files |
 | JS/WASM file restore or fixed vectors | `artifact-only` + static-ast / pure-python-rebuild | none | fixtures |
-| Bare URL; current page evidence required | `live-target` | CloakBrowser baseline then same-host trace | optional passive capture |
-| Baseline rejected | `live-target`, failure isolation | preserve CloakBrowser context and first divergence | no alternate host |
+ | Bare URL; current page evidence required | `live-target` | Selected host baseline then same-host trace | optional passive capture |
+ | Baseline rejected | `live-target`, failure isolation | preserve selected-host context and first divergence | no alternate host |
 | Request known; fields rotate or sign fails | after baseline, `debugger-trace` | `js-reverse` | reqable for egress truth |
-| Multiple contexts needed | explicit context/session inventory | only CloakBrowser, serial target ownership | no hidden profile assumptions |
+ | Multiple contexts needed | explicit context/session inventory | only selected host, serial target ownership | no hidden profile assumptions |
 | Browser works, stdlib/script fails before app semantics | `transport` | often none | optional Wire visibility |
 | Verifier / warm-up / sidecar heavy | `verifier-gated` live chain | baseline then `js-reverse` for ordered transcript | reqable to freeze order |
 | Deliver collector | `python-collector` | none | historical evidence only |
@@ -129,7 +129,7 @@ Before routing:
 1. Inspect the active agent tool registry or schema.
 2. Record `available_mcp` and `missing_mcp` for browser and optional families.
 3. Record browser mode: `launch`, `attach`, or `unavailable`.
-4. Record the actual CloakBrowser host and configuration, or unavailable; list no speculative alternate hosts.
+ 4. Record the actual selected host and configuration, or unavailable; list no speculative alternate hosts.
 5. Record whether a debuggable endpoint is already known.
 6. Choose only from confirmed available means (`available_mcp` plus local host providers actually reachable).
 
@@ -160,12 +160,12 @@ When browser state and captured egress disagree, trust wire egress.
 
 ## Environment providers
 
-Use only the configured CloakBrowser host for browser evidence; host launch alone is not baseline acceptance.
+ Use only the selected host for browser evidence; host launch alone is not baseline acceptance.
 
 Required bridge when debugger work is still needed:
 
 ```text
-open/attach the configured CloakBrowser host
+ open/attach the selected host
   -> collect clean baseline requests when this host owns fingerprint-baseline
   -> obtain debuggable endpoint or browser URL when available
   -> attach debugger to that same endpoint only

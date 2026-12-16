@@ -49,7 +49,7 @@ if __name__ == '__main__':
     parser.add_argument('--report', required=True, type=Path)
     parser.add_argument('--timeout', type=float, default=300)
     parser.add_argument('--browser-binary', type=Path)
-    parser.add_argument('--browser-kind', choices=('chrome', 'cloakbrowser'))
+    parser.add_argument('--browser-kind', choices=('chrome', 'camoufox-mcp', 'patchright'))
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error('timeout must be positive')

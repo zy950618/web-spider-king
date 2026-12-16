@@ -41,7 +41,7 @@ from _suite_contract import (  # noqa: E402
 SCHEMA_VERSION = 1
 OFFICIAL_SUITE_TASK_COUNT = 191
 OFFICIAL_SUITE_CONTRACT_SHA256 = (
-    "3abab51929629265946a94eace9d527d81033042750fa0794bec6b0fa1dbc28d"
+    "415bcfdb3c3d758659d7d3981ffd16b2a461f1ccc61d4d0e245ce24e6d154f62"
 )
 DEFAULT_SKILL_ROOT = SCRIPT_DIR.parent
 DEFAULT_SUITE_RELATIVE_PATH = Path("references/official-self-test-task-suite.md")

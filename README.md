@@ -1,6 +1,6 @@
 # Web Spider King
 
-从 [SKILL.md](SKILL.md) 进入，按 [资源目录](references/resource-index.md) 选择内部方法与实现。只做 Web，固定 CloakBrowser，Python 负责 HTTP；没有跨 Skill 运行依赖，不自动安装。
+从 [SKILL.md](SKILL.md) 进入，按 [资源目录](references/resource-index.md) 选择内部方法与实现。只做 Web，浏览器宿主二选一（camoufox-reverse-mcp 或 patchright，见 [浏览器宿主选择](references/browser-host-selection.md)），选定后固定，Python 负责 HTTP；没有跨 Skill 运行依赖，不自动安装。
 
 独立本地 Skill，直接从 [SKILL.md](SKILL.md) 使用；详细规则见 [执行手册](references/protocol-core.md)。[发布边界](references/release-boundaries.md) 和 [许可声明](NOTICE.md) 记录运行覆盖与公开分发权利未知项；缺少许可证不阻止用户本地复制使用。不按文件数推定能力通过。
 

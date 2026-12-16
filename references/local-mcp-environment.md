@@ -13,7 +13,7 @@ This file ships machine-agnostic defaults and placeholders only. Put operator-pr
 - [Auto-judge local means](#auto-judge-local-means)
 - [Common endpoints](#common-endpoints)
 - [Chrome debug profile](#chrome-debug-profile)
-- [CloakBrowser host notes](#cloakbrowser-host-notes)
+ - [Selected host notes](#selected-host-notes)
 - [Local overlay convention](#local-overlay-convention)
 - [Preflight checks](#preflight-checks)
 
@@ -25,10 +25,10 @@ Record how a workstation can expose optional MCP-related endpoints and host prov
 
 | Role | Local means |
 |---|---|
-| Browser baseline / debugger | Only the currently registered CloakBrowser tool surface; verify schema first |
+ | Browser baseline / debugger | Only the currently registered host A (camoufox-reverse-mcp) tool surface; verify schema first |
 | Host unavailable | Record the host gap; offline work remains available; no alternate host |
 | Passive wire-store | Reqable report ingest when configured |
-| ENV / profile provider | Configured CloakBrowser host only |
+ | ENV / profile provider | Selected host only |
 | Wire visibility | WireMCP + tshark when installed |
 | Debug profile dir | dedicated Chrome user-data-dir, not the daily browsing profile |
 | Optional silent-value-capture backend | operator-local low-observer engine or instrumentation host, only when Auto Judge upgrades debugger-trace means |
@@ -40,9 +40,9 @@ Use these local facts only after the skill Auto Judge chooses the branch:
 | Auto Judge branch | Prefer on this machine |
 |---|---|
 | `artifact-only` | Files / passive history only; no browser ceremony |
-| `live-target`, ordinary evidence | CloakBrowser clean baseline, then same-host trace |
+ | `live-target`, ordinary evidence | Selected host clean baseline, then same-host trace |
 | `live-target`, baseline rejected | Preserve response and configuration; classify failure; no alternate browser |
-| Debugger after baseline | Attach only to the confirmed CloakBrowser endpoint; record mode |
+ | Debugger after baseline | Attach only to the confirmed selected-host endpoint; record mode |
 | No attach endpoint | Export HAR/request/script artifacts; record `debugger_attach_gap` |
 | silent-value-capture selected (upgrade or no-attach backend path) | use only an operator-local backend mapped outside the shared skill tree; if unavailable, record `silent_value_capture_gap` |
 
@@ -55,8 +55,8 @@ Typical defaults. Override from the live process or operator config when values 
 | Chrome remote debugging | `http://127.0.0.1:9222` | `<chrome-debug-url>` |
 | Reqable MCP ingest | `http://127.0.0.1:18765/report` | `<reqable-report-url>` |
 | Reqable WS events | `http://127.0.0.1:18765/ws/events` | `<reqable-ws-url>` |
-| Host configuration | Read from the actual CloakBrowser process/tool schema | `<cloak-host-config>` |
-| CloakBrowser debug | Read actual local debug URL or connect endpoint from running host | `<cloak-debug-endpoint>` |
+ | Host configuration | Read from the actual selected-host process/tool schema | `<selected-host-config>` |
+ | Selected host debug | Read actual local debug URL or connect endpoint from running host | `<selected-host-debug-endpoint>` |
 
 ## Chrome debug profile
 
@@ -73,7 +73,7 @@ Recommended layout:
 Launch pattern:
 
 ```text
-<configured-cloakbrowser-binary> --remote-debugging-port=<verified-port> --user-data-dir="<dedicated-task-profile>"
+ <selected-host-binary> --remote-debugging-port=<verified-port> --user-data-dir="<dedicated-task-profile>"
 ```
 
 Rules:
@@ -86,9 +86,9 @@ Rules:
 4. After launch, attach MCP browser families only with the confirmed browser URL or WebSocket endpoint from `/json/version` or the tool schema.
 5. Never commit operator-specific absolute paths into this shared skill file.
 
-## CloakBrowser host notes
+ ## Selected host notes
 
-CloakBrowser is the sole browser host. A source checkout is not an installed engine, a working MCP handshake or a registered tool.
+ The selected host is the sole browser host. A source checkout is not an installed engine, a working MCP handshake or a registered tool.
 
 When using the host:
 
@@ -98,7 +98,7 @@ When using the host:
 4. If attach is unavailable, export requests/HAR/scripts and continue offline; do not invent debugger proof.
 5. Never retain the browser host or profile as a compact-replay/collector runtime dependency.
 
-If CloakBrowser is unavailable, report the live-host gap and continue artifact-only analysis; do not invent a clean baseline or use another browser.
+ If the selected host is unavailable, report the live-host gap and continue artifact-only analysis; do not invent a clean baseline or use another browser.
 
 ## Local overlay convention
 
@@ -116,7 +116,7 @@ Before claiming attach mode works:
 
 1. Confirm the debug profile directory referenced by the launcher exists.
 2. Confirm `http://127.0.0.1:9222/json/version` or the configured `<chrome-debug-url>` answers for Chromium attach.
-3. Confirm the session actually registers the required CloakBrowser tools and their schema.
+ 3. Confirm the session actually registers the required host A tools and their schema.
 4. Verify launch/attach mode and host identity against the selected endpoint, not a source directory.
 5. Confirm Reqable ingest only if passive store routing depends on it.
 

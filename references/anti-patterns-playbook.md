@@ -1655,7 +1655,7 @@ Why it is false progress:
 - a JSVMP can skip the business XHR while webdriver is true and still render placeholder zeros
 - `Navigator.prototype.webdriver` is often configurable; deleting it in an authorized initScript can unblock the request on the same Chrome owner
 - wrapping `toString` or XHR on a signature-bound VM poisons the run
-- a single webdriver boolean is not proof of fingerprint pressure or a reason to change the fixed CloakBrowser host
+ - a single webdriver boolean is not proof of fingerprint pressure or a reason to change the fixed host (either camoufox-reverse-mcp or patchright, fixed once selected)
 
 Smallest honest next move:
 

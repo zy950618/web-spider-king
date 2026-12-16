@@ -1,4 +1,4 @@
-> Detailed package-local rules. Apply SKILL.md scope: Web only, CloakBrowser only, same executor, no new identity bypass or captcha functionality. Paths beginning references/ or scripts/ are relative to the skill root. Other paths in examples are task outputs unless explicitly linked as bundled resources.
+> Detailed package-local rules. Apply SKILL.md scope: Web only, one selected browser host, same executor, no new identity bypass or captcha functionality. Paths beginning references/ or scripts/ are relative to the skill root. Other paths in examples are task outputs unless explicitly linked as bundled resources.
 
 
 # Web Spider King — Detailed Protocol Execution
@@ -11,11 +11,11 @@ This is a pure-web protocol-recovery skill, not a browser-automation skill and n
 
 ## Non-Negotiables
 
-- Before browser-backed work on a new or changed machine, apply `references/cloakbrowser-environment-preflight.md`: distinguish source, build, engine, MCP handshake, host registration, and local end-to-end checks. Discover existing overrides before installing missing components. If the user fixes CloakBrowser as the sole browser, do not silently fall back to another browser.
+- Before browser-backed work on a new or changed machine, apply `references/browser-host-environment-preflight.md`: distinguish source, build, engine, protocol surface, host registration, and local end-to-end checks. Discover existing overrides before installing missing components. The two candidates are `camoufox-reverse-mcp` and `patchright` (see `references/browser-host-selection.md`); pick one explicitly. If the user fixes a host, do not silently fall back to the other candidate or any third browser.
 
 - Before choosing tools, classify intake, required evidence roles and actual capabilities. Use `references/mcp-routing-playbook.md`; do not open tools first and rationalize later.
 - Start every fresh web target classified as `live-target` with sequential evidence for both roles before claiming that the page/runtime is understood: `fingerprint-baseline` then `debugger-trace`. The only narrower claim is the `transport-only direct-endpoint exception` in `references/startup-triage-playbook.md`: it may accept a collector for one exact endpoint without claiming page/runtime understanding, and only after its strict negative-control and business-oracle gates pass.
-- CloakBrowser is the sole browser host. Verify its actual registered tools, launch/attach mode, configuration and endpoint. One host may supply baseline then trace; never launch a second browser. Unavailable or rejected baseline means an explicit gap, not permission to switch hosts or add identity bypasses.
+- The selected host is the sole browser host. Verify its actual registered tools, launch/attach mode, configuration and endpoint. One host may supply baseline then trace; never launch a second browser. Unavailable or rejected baseline means an explicit gap, not permission to switch hosts or add identity bypasses.
 - Satisfy `debugger-trace` with correlated initiator/mutation proof from `js-reverse`, correlated `silent-value-capture` cards under `references/silent-value-capture-playbook.md`, or both. Prefer `js-reverse` when attach exists.
 - If attach is missing, record `debugger_attach_gap` and continue debugger-trace via `silent-value-capture` when a backend is available instead of abandoning the role. If a needed silent backend is also missing, record `silent_value_capture_gap` and continue offline or lower the delivery shape.
 - Silent-value-capture never replaces baseline and never owns `compact-replay` or `collector` delivery. APK, native app, and mini-program primary tasks remain out of scope and must not invent paired-browser proof as ceremony. If a required role cannot be satisfied by any available means, report the blocker before claiming the live target is understood.
@@ -68,7 +68,7 @@ Use a focused route when the goal is already narrow. Do not restart full unknown
 | Explicit Python + iv8 | `references/iv8-basics.md` and `references/iv8-runtime-cheatsheet.md`; external runtime must actually exist; missing dependency is a blocker, not an implicit substitution |
 | Corroborated narrow blocker | Same executor selects a package-local method using `references/specialist-handoff-contract.md`; no external Skill or subagent |
 | Already-captured HAR, Reqable history, or request text to explain or draft replay | `evidence-reuse`; read `references/mcp-routing-playbook.md` before opening browsers |
-| Browser baseline required | Registered CloakBrowser only; same-host baseline then trace, explicit role gaps if unavailable |
+| Browser baseline required | Selected host only; same-host baseline then trace, explicit role gaps if unavailable |
 | Sufficient artifacts, no fresh acceptance claim | `artifact-only`; no browser ceremony |
 
 Focused profile rules:
@@ -86,7 +86,7 @@ Judge in this order and record the branch before the first target action:
 
 1. **Intake**: enough offline samples and no live acceptance need -> `artifact-only`; bare URL or fresh page/session proof -> web `live-target`; same target/env/goal -> `continuation`; APK/app/mini-program primary -> out of scope.
 2. **Browser/engine needed?**: pure offline explain/restore/fixed-vector work -> no browser; need current request/page/wire proof -> baseline host; known-boundary value or initiator work -> debugger-trace means after baseline handoff (`js-reverse` and/or `silent-value-capture`).
-3. **Baseline host**: configured CloakBrowser only, one target owner; read back actual configuration and launch/attach mode. A rejected baseline remains a failure specimen; do not switch browsers.
+3. **Baseline host**: selected host only, one target owner; read back actual configuration and launch/attach mode. A rejected baseline remains a failure specimen; do not switch browsers.
 4. **Debugger-trace means**: after a candidate business request exists, select means without abandoning the role:
    - attach available -> default `js-reverse` on the current host after sequential handoff; record `launch` mode instead of disguising it as attach
    - upgrade triggers (observer-toxic hooks, systematic miss, need fixed-input vectors, JSVM public-boundary values missing, page self-check distrusting page-world) -> enable `silent-value-capture` immediately; do not widen page-world hooks first
@@ -100,7 +100,7 @@ Judge in this order and record the branch before the first target action:
 ```text
 capability snapshot (browser mode launch|attach|unavailable, curl impersonate max chrome, silent_backend)
   -> Auto Judge
-  -> fingerprint-baseline (configured CloakBrowser only; one host, no second browser)
+  -> fingerprint-baseline (selected host only; one host, no second browser)
   -> sequential handoff (park/retain baseline)
   -> debugger-trace means (branch, not a linear tail):
        attach? yes -> js-reverse first
@@ -278,7 +278,7 @@ Load only references that match current evidence, but keep every route directly 
 - `references/workflow-overview.md` (Phase 0-5 map, multi-stage settle, stage fields)
 - `references/tool-playbook.md`
 - low-observer boundary value capture upgrade: `references/silent-value-capture-playbook.md`
-- Intake, registered CloakBrowser, trace means and passive evidence: `references/mcp-routing-playbook.md`
+- Intake, registered host, trace means and passive evidence: `references/mcp-routing-playbook.md`
 - local attach ports or debug profile path issues: `references/local-mcp-environment.md`
 - `references/escalation-ladder-playbook.md`
 - `references/delivery-gate-playbook.md`

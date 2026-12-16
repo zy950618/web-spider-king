@@ -34,7 +34,7 @@
 
 URL、TextEncoder/Decoder、Blob/File/FileReader/FormData 模块接受调用方显式提供的 `globalThis.__webSpiderStandardProviders` 对象；字段为同名真实标准构造器。注入优先，其次保留已有宿主构造器，最后才使用历史 fallback。直接引用构造器，不重新包裹，重复加载保持身份。调用方负责 provider 来源与匹配版本；此对象不是信任校验器。
 
-本地 CloakBrowser 差分记录位于 `research/reverse-skills/web-product/full-validation/env-hook/provider-results.json`：3 模块、10 向量通过，覆盖 URL 参数/相对路径/回写、编码孤立代理项/fatal/stream、Blob 字节/空切片及 FormData false/0。这不是 26 模块全覆盖，也不证明 fallback 等价。FileReader 没有 Node provider 时仍为历史实现，其事件/读取语义未修复。
+ 本地宿主差分记录位于 `research/reverse-skills/web-product/full-validation/env-hook/provider-results.json`：3 模块、10 向量通过，覆盖 URL 参数/相对路径/回写、编码孤立代理项/fatal/stream、Blob 字节/空切片及 FormData false/0。这不是 26 模块全覆盖，也不证明 fallback 等价。FileReader 没有 Node provider 时仍为历史实现，其事件/读取语义未修复。
 
 ## 2026-11-14 浏览器差分收敛
 
@@ -54,12 +54,12 @@ URL、TextEncoder/Decoder、Blob/File/FileReader/FormData 模块接受调用方�
 
 ```sh
 HOOK_BROWSER_PACKAGE="$BROWSER_DEPENDENCY_PACKAGE_JSON" \
-HOOK_BROWSER_EXECUTABLE="$CLOAK_CHROMIUM_EXECUTABLE" \
+ HOOK_BROWSER_EXECUTABLE="$BROWSER_BINARY" \
 npm run test:browser
 ```
 
 - `HOOK_BROWSER_PACKAGE` 指向已安装浏览器依赖的 package.json；默认从 profile 自身 package.json 解析。`HOOK_BROWSER_MODULE` 默认 `patchright`，须提供 `chromium.launchPersistentContext`。不会隐式安装依赖，缺包或引擎时非零退出并明确报错，不标 skip。
-- `HOOK_BROWSER_EXECUTABLE` 必须显式给出已安装 Cloak Chromium 可执行文件绝对路径；入口不猜机器安装路径。仅访问随机端口的 `127.0.0.1` oracle，其他页面请求阻断。
+ - `HOOK_BROWSER_EXECUTABLE` 必须显式给出已安装 Chromium 可执行文件绝对路径；入口不猜机器安装路径。仅访问随机端口的 `127.0.0.1` oracle，其他页面请求阻断。
 - 临时浏览器 profile 始终在 `TMPDIR` 或系统临时目录。默认报告写该 scratch 下独立 `env-browser-report-*` 目录，stdout 给出 reportPath；`HOOK_BROWSER_REPORT_DIR` 可显式指定报告目录，不会默认写入 research。
 - `npm run test:browser -- result.json` 可指定报告文件名（不接受目录）；需保留多次原始记录时使用不同名称/目录。历史 research 记录只是验证证据，不是运行依赖。
 - 离线契约回归仍执行 `npm test`；真实浏览器差分是单独的显式入口，不以离线回归代替。

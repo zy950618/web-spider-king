@@ -26,7 +26,7 @@ Before deep work:
 
 - declare `live-target`, `artifact-only`, or `continuation`
 - check local tool sanity
-- record registry capabilities, launch/attach/unavailable and silent_backend; one CloakBrowser owner, no dual-target prewarm, no launch mislabeled attach
+ - record registry capabilities, launch/attach/unavailable and silent_backend; one selected-host owner, no dual-target prewarm, no launch mislabeled attach
 - if `silent_backend=absent`, do not probe capture backends; after attach/js-reverse gaps, continue offline rebuild or lower the delivery shape
 - APK/app/mini-program primary tasks are out of scope and must not invent the paired first-pass
 - for `artifact-only`, start from the supplied files or captures and mark live acceptance as unproven; do not open dual-role browser ceremony
@@ -39,7 +39,7 @@ Before deep work:
 
 ## Browser handoff checkpoints
 
-- capture a clean CloakBrowser baseline first; the same host may then supply trace evidence
+ - capture a clean selected-host baseline first; the same host may then supply trace evidence
 - save baseline and apply `references/tool-playbook.md` handoff before switching capture backends; same-host trace selects the existing page
 - debugger-trace means: default `js-reverse` when attach exists; use `silent-value-capture` immediately on upgrade triggers, or when attach is missing but a backend is available (`references/silent-value-capture-playbook.md`)
 - mark the prior family `PARKED`; use `RETAINED_EXCEPTION` instead when cleanup would destroy the only unreplayable session or verifier state

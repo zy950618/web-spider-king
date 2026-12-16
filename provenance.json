@@ -33,7 +33,7 @@
       "references/case-reuse-playbook.md": "8cfae33c0bac78d76dac9bb6f69cb15c1f3a9acb14b26cd35c4791a8c47d43bc",
       "references/challenge-artifact-harvest-playbook.md": "9669542a767e18566e4eceadcb4d70138d7e2fe86ac1b1abeb6da6664f4665c7",
       "references/challenge-state-envelope-playbook.md": "9c45301f33a236a30b8d3280bea05471e4094ae754003006e9b5d0eb016b74af",
-      "references/cloakbrowser-environment-preflight.md": "ba756d12b12cccbcfd1813fcdd7b0cbb950d35e15c0f56829e77f510b398262e",
+      "references/browser-host-environment-preflight.md": "f155ab6c3d57405c60f4c520583d0d1669397035c2d2cd2a26d0e0ddc8991cc1",
       "references/cookie-provenance-playbook.md": "1ae42ab0beb8e67acd937dc83b8da78ea943eb277a9c14f77bbf9de89d7aa6cc",
       "references/crypto-patterns.md": "7a420ca6e2665b7a417388b9e2b9f677ccddac22122cbb742b1c5050394a3606",
       "references/decoy-and-real-request-playbook.md": "d6f2bf5cf670b1668129972bec3a2754c5e1c80980744102ca2024a15a8970da",
@@ -284,42 +284,48 @@
   "entries": [
     {
       "file": "tests/test_v3_e2e_browser.py",
-      "reuse": "local-change", "source": null,
+      "reuse": "local-change",
+      "source": null,
       "license": "Local V3 validation; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "Browser lifecycle and identity regression tests",
+      "purpose": "Browser lifecycle and identity regression tests for chrome, camoufox-mcp and patchright",
       "validation": "8 cases including non-exiting process, forged stdout and cleanup"
     },
     {
       "file": "scripts/v3_e2e_browser.py",
-      "reuse": "local-change", "source": null,
+      "reuse": "local-change",
+      "source": null,
       "license": "Local V3 validation; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "Explicit Chrome/CloakBrowser identity, verified page completion and owned process cleanup",
-      "validation": "CloakBrowser twice and Chrome once: each one accepted result and four rejected controls"
+      "purpose": "Explicit Chrome or selected-host identity, verified page completion and owned process cleanup",
+      "validation": "Retired browser host twice and Chrome once historically: each one accepted result and four rejected controls; the two new host kinds are not re-verified"
     },
     {
       "file": "references/profiles/static-ast/scripts/inline-string-arrays.js",
-      "reuse": "local-change", "source": null,
+      "reuse": "local-change",
+      "source": null,
       "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Reject script-global var array inlining where global-object aliases escape binding analysis",
       "validation": "35 API/CLI differential cases including completion values and positive transforms"
     },
     {
       "file": "references/profiles/static-ast/tests/string-arrays.test.js",
-      "reuse": "local-change", "source": null,
+      "reuse": "local-change",
+      "source": null,
       "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Observe completion, exceptions, aliases, writes and effective local transformations",
       "validation": "node tests/string-arrays.test.js"
     },
     {
       "file": "scripts/field_parity.py",
-      "reuse": "local-change", "source": null,
+      "reuse": "local-change",
+      "source": null,
       "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Distinguish invalid configuration and CLI input from unresolved data",
       "validation": "tests/test_field_parity.py: 9 cases"
     },
     {
       "file": "tests/test_field_parity.py",
-      "reuse": "local-change", "source": null,
+      "reuse": "local-change",
+      "source": null,
       "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Assert configuration failures and complete field result schema",
       "validation": "Python unittest API and CLI entry coverage"
@@ -498,6 +504,254 @@
       "license": "Independent v2 change; no upstream code copied. Inherited v1 permissions remain unresolved; see NOTICE.md.",
       "purpose": "Regression tests for release_metadata",
       "validation": "validate_skill and full offline regression; targeted step evidence in external JSONL"
+    },
+    {
+      "file": ".idea/.gitignore",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": ".idea/inspectionProfiles/Project_Default.xml",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": ".idea/inspectionProfiles/profiles_settings.xml",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": ".idea/modules.xml",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": ".idea/vcs.xml",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": ".idea/web-spider-king.iml",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": ".idea/workspace.xml",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "IDE project metadata for the local workspace",
+      "validation": "Not executed; static metadata only"
+    },
+    {
+      "file": "NOTICE.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Notices reflecting the retired browser host and two new host candidates",
+      "validation": "validate_skill.py static checks"
+    },
+    {
+      "file": "SKILL.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Skill entry declaring the two-choice browser host policy",
+      "validation": "validate_skill.py routing and phrase checks"
+    },
+    {
+      "file": "references/anti-patterns-playbook.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/browser-host-environment-preflight.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/browser-host-selection.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/local-mcp-environment.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/mcp-routing-playbook.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/official-self-test-task-suite.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "191-task official suite with browser-host references renamed",
+      "validation": "191 task headings verified and contract digest recomputed in forward_test_report.py"
+    },
+    {
+      "file": "references/profiles/env-patch/index.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/protocol-core.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/release-boundaries.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/resource-index.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/runtime-policy.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/skill-maintenance.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/specialist-handoff-contract.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/startup-triage-playbook.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/tool-contract.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/tool-playbook.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "references/workflow-overview.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser-host documentation replacing the retired single-host wording",
+      "validation": "validate_skill.py link, routing and phrase checks"
+    },
+    {
+      "file": "scripts/_validator_rules.py",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Static phrase rules for browser-host selection, preflight layers and sole-host policy",
+      "validation": "validate_skill.py rules check plus test_validator_invariants.py"
+    },
+    {
+      "file": "scripts/forward_test_report.py",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Forward test report generation and official suite contract digest check",
+      "validation": "validate_skill.py contract check plus unittest discovery"
+    },
+    {
+      "file": "tests/test_validator_invariants.py",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Mutation tests locking browser-host validator phrases",
+      "validation": "unittest discovery for test_validator_invariants.py"
+    },
+    {
+      "file": "references/profiles/env-patch/tests/browser-differential.mjs",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Browser differential oracle with host-neutral executable messaging",
+      "validation": "validate_skill.py static checks; browser run requires local host binary"
+    },
+    {
+      "file": "HOST-LAYER-PLAN.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 planning note; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Review draft: evidence-backed plan for a host-adapter layer (camoufox-reverse-mcp / patchright)",
+      "validation": "Document only; contains measured evidence and commands, not a runtime contract"
     }
   ]
 }

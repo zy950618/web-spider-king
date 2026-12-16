@@ -55,7 +55,7 @@ Treat the role definitions, evidence requirements, and fallback limits in `refer
 | `debugger-trace` | request initiators, source search/export, breakpoints, call frames, argument/return inspection, a narrow behavior-preserving hook, and/or first-class means `silent-value-capture` for low-observer boundary values | role complete when wire is correlated to the smallest mutation boundary and/or a `fixed_input_ready` silent-value card; named gaps alone do not complete the role |
 | `cdp-bridge` | an explicitly exposed connection with the required Network, Runtime, or Debugger domains | correlated bridge evidence saved under the current owner, or the bridge declared unavailable |
 
-Roles exchange evidence, not ownership by default. Fresh live page/runtime claims require clean baseline then correlated trace after the handoff gate; one CloakBrowser host can serve both. Missing attach may use an actual compatible silent backend, with baseline parked or explicitly retained. Passive capture is not trace proof; backend availability is not evidence. Keep role gaps explicit. The transport-only exception in `references/startup-triage-playbook.md` is endpoint-scoped and never claims page/runtime understanding. Final replay remains browser-free.
+ Roles exchange evidence, not ownership by default. Fresh live page/runtime claims require clean baseline then correlated trace after the handoff gate; one selected host can serve both. Missing attach may use an actual compatible silent backend, with baseline parked or explicitly retained. Passive capture is not trace proof; backend availability is not evidence. Keep role gaps explicit. The transport-only exception in `references/startup-triage-playbook.md` is endpoint-scoped and never claims page/runtime understanding. Final replay remains browser-free.
 
 ## Recon and network capture
 
@@ -70,7 +70,7 @@ Roles exchange evidence, not ownership by default. Fresh live page/runtime claim
 - `get_websocket_messages(frameIndex=...)`: inspect one exact frame in full
 - `evaluate_script`: inspect `document.cookie`, `localStorage`, `sessionStorage`, or page globals when state matters
 
-### Registered CloakBrowser observation surface
+ ### Registered host A observation surface
 
 - `navigate_page` / `new_page`: open the page when UI flow evidence matters and this family is the single owner
 - DP means use the existing host/page; never create a second browser merely to inspect initiators
@@ -120,7 +120,7 @@ For symptom routing across MCP families, read `references/mcp-routing-playbook.m
 
 ## Environment providers
 
-Use the configured CloakBrowser host only as an evidence environment, not a final runtime dependency.
+ Use the selected host only as an evidence environment, not a final runtime dependency.
 
 - Open or select a target-compatible host/profile first when fingerprint pressure or multi-profile isolation is required.
 - a clean baseline requires real request/response and state inventory, not a host launch
@@ -169,7 +169,7 @@ Before switching tool families:
 
 Evidence roles can switch at this checkpoint. The role selected first does not own the investigation to completion; transfer the saved baseline, request identifiers, source coordinates, and state inventory to whichever role answers the next unresolved question.
 
-For the registered CloakBrowser surface:
+ For the registered host A surface:
 
 - close every extra page that the installed tool permits
 - if the final page cannot be closed, navigate it to `about:blank` and mark Chrome `CHROME_PARKED`, not closed
@@ -194,7 +194,7 @@ Use `RETAINED_EXCEPTION` when cleanup would destroy the only live session chain,
 
 ### Browser-mode routing
 
-- Obey the installed tool's configured mode. Do not claim runtime headless, headful, isolated-profile, or CloakBrowser switching unless the tool schema or server lifecycle actually exposes it.
+ - Obey the installed tool's configured mode. Do not claim runtime headless, headful, isolated-profile, or selected-host switching unless the tool schema or server lifecycle actually exposes it.
 - If a headless-capable configuration exists, compare it against the clean Chrome baseline before trusting it for target evidence.
 - Fall back to a headful or stealth-capable configured mode when manual verification, visible interaction, headless detection, window state, Canvas, WebGL, font, layout, or renderer behavior is part of the protocol evidence.
 - Record the mode, the reason for changing it, and whether the change altered network or runtime behavior.
