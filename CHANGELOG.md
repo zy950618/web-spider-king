@@ -46,5 +46,7 @@ Name remains `web-spider-king`.
 - stage8: WASM inspection and execution with explicit imports; standard binary fixtures.
 - stage9: explicit-target CDP helper using Node >=22; offline localhost WebSocket server tests.
 - stage10: documentation and validation boundaries.
+- Runtime floor raised to Python >=3.14; the complete offline suite re-passed on
+  Python 3.14.10. Commands and CI now pin python3.14.
 
-Python 3.12 / Node 26 are the executed runtime versions. Browser tests and real third-party sites were not run in this upgrade. Existing third-party license uncertainties remain as documented in NOTICE.md. New tools are not isolation sandboxes; execute trusted fixtures only. Release hashes and commands are recorded externally by the release operator, not embedded recursively in the ZIP.
+Python 3.12 / Node 26 were the executed runtime versions for the stages above. Browser tests and real third-party sites were not run in this upgrade. Existing third-party license uncertainties remain as documented in NOTICE.md. New tools are not isolation sandboxes; execute trusted fixtures only. Release hashes and commands are recorded externally by the release operator, not embedded recursively in the ZIP.

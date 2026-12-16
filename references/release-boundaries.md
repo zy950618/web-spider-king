@@ -20,4 +20,4 @@
 
 新增 AST pass 为独立实现的显式入口，9 个可信夹具前后执行差分通过；拒绝未证明的复杂访问，不扩张为通用反混淆。WASM 工具验证标准二进制夹具、显式 imports、缺失/类型错误失败。CDP 工具使用 Node >=22 原生 WebSocket/fetch，localhost fake-server 验证目标选择、命令超时、断线与握手失败；本轮没有运行真实浏览器或第三方网站。
 
-测试环境为 Python 3.12、Node 26；未运行其他版本矩阵。Python unittest 全集现包含 Node 工具子进程，需 Node >=22。Babel 版本见既有锁文件；不捆绑 node_modules。新增代码未复制 js-reverse-ops，既有未知许可状态保持，不据新增实现替来源代码授予许可。
+测试环境为 Python 3.14、Node 26；未运行其他版本矩阵。Python unittest 全集现包含 Node 工具子进程，需 Node >=22。Babel 版本见既有锁文件；不捆绑 node_modules。新增代码未复制 js-reverse-ops，既有未知许可状态保持，不据新增实现替来源代码授予许可。

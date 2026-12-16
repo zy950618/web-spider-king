@@ -15,6 +15,6 @@ jobs:
           node-version: '22'
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - name: Candidate standard install and offline gate
         run: python -B scripts/build_release.py --output "$RUNNER_TEMP/web-spider-king-v2.zip" --report "$RUNNER_TEMP/release-report.json"

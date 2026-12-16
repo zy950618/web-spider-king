@@ -24,12 +24,12 @@ blocked pending permissions; local use and local validation are distinct.
 
 ## Reproducible candidate gate
 
-Use Python >=3.12 and Node >=22 with npm. From any cwd, set SKILL_ROOT to the package
+Use Python >=3.14 and Node >=22 with npm. From any cwd, set SKILL_ROOT to the package
 root, then explicitly run:
 
 ```sh
 mkdir -p "$PI_SCRATCH_DIR/release-tmp"
-TMPDIR="$PI_SCRATCH_DIR/release-tmp" npm_config_cache="$PI_SCRATCH_DIR/npm-cache" python3.12 -B "$SKILL_ROOT/scripts/build_release.py" --output "$PROJECT_ROOT/web-spider-king-v3.zip" --report "$PROJECT_ROOT/v3-release-report.json"
+TMPDIR="$PI_SCRATCH_DIR/release-tmp" npm_config_cache="$PI_SCRATCH_DIR/npm-cache" python3.14 -B "$SKILL_ROOT/scripts/build_release.py" --output "$PROJECT_ROOT/web-spider-king-v3.zip" --report "$PROJECT_ROOT/v3-release-report.json"
 ```
 
 This checks the candidate ZIP, extracts into an automatically cleaned temporary
@@ -41,7 +41,7 @@ The report contains version, archive hash, file inventory and every job's exit c
 The candidate must be trusted source: executing its tests is not a sandbox.
 
 [CI configuration](.github/workflows/package.yml) targets only Ubuntu with Node 22
-and Python 3.12. Configuration and local entry verification are not remote execution;
+and Python 3.14. Configuration and local entry verification are not remote execution;
 no remote workflow or runtime matrix has been run for this delivery. Direct loopback
 verification of the retired browser host passed twice and Chrome once, each with one
 positive and four negative controls; the current host candidates camoufox-reverse-mcp
@@ -56,8 +56,8 @@ is unchanged; its contract digest was recomputed after the browser-host rename o
 V3 derives from the exact evaluated V2 archive with SHA-256
 `cd93f4238f08b80cba17f0d200093a3dc870a7bc37e5c8e6320bfc36ac60f79f`.
 The historical v1 inventory is retained, not substituted for the V2 repair baseline.
-Reproduce the bounded browser test with Python 3.12:
-`python3.12 -B "$SKILL_ROOT/scripts/v3_e2e_browser.py" --chrome "$BROWSER_BINARY" --browser-kind patchright --output "$PI_SCRATCH_DIR/new-v3-e2e"`.
+Reproduce the bounded browser test with Python 3.14:
+`python3.14 -B "$SKILL_ROOT/scripts/v3_e2e_browser.py" --chrome "$BROWSER_BINARY" --browser-kind patchright --output "$PI_SCRATCH_DIR/new-v3-e2e"`.
 The output directory must not exist. The current lifecycle uses POSIX process groups
 and was tested on macOS; Windows support is not claimed.
 This tests generated-client transport and browser state handoff, not external-site collection.

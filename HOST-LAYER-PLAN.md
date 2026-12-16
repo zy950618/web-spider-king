@@ -161,12 +161,12 @@ startup-triage-playbook.md 32 | native-transport-profile-playbook.md 32 ...
 
 ```bash
 cd <skill-root>
-python3.12 -B scripts/validate_skill.py              # 期望 status: passed
-python3.12 -B scripts/validate_skill.py --release    # 期望 status: passed（含 provenance+suite）
+python3.14 -B scripts/validate_skill.py              # 期望 status: passed
+python3.14 -B scripts/validate_skill.py --release    # 期望 status: passed（含 provenance+suite）
  grep -ri cloak . --exclude-dir=node_modules --exclude-dir=.git --exclude=HOST-LAYER-PLAN.md -l | wc -l   # 期望 0；本计划是历史记录含旧宿主名，故排除自身
 grep -c '^## Task' references/official-self-test-task-suite.md              # 期望 191
-python3.12 -B -m unittest discover -s tests -p 'test_*.py'                 # 同环境不得新增失败（允许既有 6 个环境失败减少或全部通过）
-python3.12 -B scripts/run_tests.py --suite offline                          # 期望 exit 0（static-ast node_modules 已装）
+python3.14 -B -m unittest discover -s tests -p 'test_*.py'                 # 同环境不得新增失败（允许既有 6 个环境失败减少或全部通过）
+python3.14 -B scripts/run_tests.py --suite offline                          # 期望 exit 0（static-ast node_modules 已装）
 ```
 
 宿主冒烟复现（脚本产物在 `$PI_SCRATCH_DIR/host-verify/`，**scratch 随会话清理，需要长期保留请先拷走**）：`pw-smoke.py`（宿主 B）、`mcp-smoke.py`（宿主 A 握手+44 工具）、`mcp-session-smoke.py`（宿主 A 完整会话）、`fp-rotate-test.py`（指纹轮换 3 轮）。**以上均为会话内实测、无持久证据：方案与适配层引用时标“待复核”；Phase 1 验收须重跑并落盘后，才可作为 verified 锚点（v3 · B02）。**

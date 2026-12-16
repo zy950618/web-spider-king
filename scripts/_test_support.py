@@ -32,8 +32,8 @@ def run(command, cwd, timeout=300, env=None):
 
 def preflight(root, suite='offline', installed=True):
     errors = []
-    if sys.version_info < (3, 12):
-        errors.append('Python >=3.12 required; install Python 3.12 from https://www.python.org/downloads/')
+    if sys.version_info < (3, 14):
+        errors.append('Python >=3.14 required; install Python 3.14 from https://www.python.org/downloads/')
     for tool in ('node', 'npm'):
         if not shutil.which(tool):
             errors.append(f'missing {tool}; install Node.js >=22 with npm from https://nodejs.org/en/download')
