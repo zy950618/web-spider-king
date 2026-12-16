@@ -37,7 +37,7 @@ def validate_provenance(root):
                 if entry['reuse'] in ('direct-reuse', 'adapted'):
                     if not (root / entry.get('notice_file', '')).is_file():
                         raise ValueError('direct reuse requires license/copyright notice')
-        ignored = {'node_modules', '__pycache__', '.git', '.cache'}
+        ignored = {'node_modules', '__pycache__', '.git', '.cache', '.idea'}
         actual = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in root.rglob('*') if p.is_file() and not ignored.intersection(p.relative_to(root).parts)}
         changed = {name for name, digest in actual.items() if baseline.get(name) != digest}

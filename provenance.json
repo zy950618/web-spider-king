@@ -506,62 +506,6 @@
       "validation": "validate_skill and full offline regression; targeted step evidence in external JSONL"
     },
     {
-      "file": ".idea/.gitignore",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
-      "file": ".idea/inspectionProfiles/Project_Default.xml",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
-      "file": ".idea/inspectionProfiles/profiles_settings.xml",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
-      "file": ".idea/modules.xml",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
-      "file": ".idea/vcs.xml",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
-      "file": ".idea/web-spider-king.iml",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
-      "file": ".idea/workspace.xml",
-      "reuse": "local-change",
-      "source": null,
-      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
-      "purpose": "IDE project metadata for the local workspace",
-      "validation": "Not executed; static metadata only"
-    },
-    {
       "file": "NOTICE.md",
       "reuse": "local-change",
       "source": null,
