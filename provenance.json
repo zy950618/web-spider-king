@@ -696,6 +696,14 @@
       "license": "Local V3 planning note; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Review draft: evidence-backed plan for a host-adapter layer (camoufox-reverse-mcp / patchright)",
       "validation": "Document only; contains measured evidence and commands, not a runtime contract"
+    },
+    {
+      "file": ".gitattributes",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local repository policy; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Disable git end-of-line rewrites so provenance SHA-256 digests stay byte-exact across checkouts",
+      "validation": "Fresh-clone offline suite verifies provenance digests against checked-out bytes"
     }
   ]
 }
