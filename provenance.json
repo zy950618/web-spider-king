@@ -704,6 +704,14 @@
       "license": "Local repository policy; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Disable git end-of-line rewrites so provenance SHA-256 digests stay byte-exact across checkouts",
       "validation": "Fresh-clone offline suite verifies provenance digests against checked-out bytes"
+    },
+    {
+      "file": ".gitignore",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local repository policy; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Exclude IDE state, dependency trees and generated caches from the repository",
+      "validation": "Coverage scan ignores these paths; clean-clone offline suite verifies tracked noise stays out"
     }
   ]
 }
