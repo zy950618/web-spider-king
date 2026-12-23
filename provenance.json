@@ -736,6 +736,134 @@
       "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Machine-readable license and provenance inventory across references/ resource roots",
       "validation": "validate_skill.py --release JSON and provenance coverage check"
+    },
+    {
+      "file": "references/host-adapter/index.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 documentation; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Dispatch the selected browser host to one implementation map and index eight capability families",
+      "validation": "Documentation written from local host-selection and tool-contract resources; automated routing and release validation deferred to coordinator; no runtime execution in this change"
+    },
+    {
+      "file": "references/host-adapter/host-a-camoufox-map.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 documentation; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Map eight capability families to camoufox-reverse-mcp v1.14.0 tools, return decoding and fingerprint lifecycle",
+      "validation": "Derived from HOST-LAYER-PLAN.md section 3.1 historical macOS/Python 3.12.16 smoke notes; launch/navigation/evaluation/capture/close partial, other tools untested, historical evidence pending recheck; automated checks deferred to coordinator"
+    },
+    {
+      "file": "references/host-adapter/host-b-patchright-map.md",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 documentation; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Map eight capability families to Patchright Python APIs and identify implementation gaps relative to host A",
+      "validation": "Derived from HOST-LAYER-PLAN.md section 3.2 historical macOS/Python 3.12.16 notes with Chromium 156.0.8078.4; basic sync API and closed-shadow click reported, package version unspecified, broader APIs untested; no new runtime checks, automated validation deferred to coordinator"
+    },
+    {
+      "file": "references/profiles/browser-hook-snippets/package.json",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Package manifest for practical browser hook snippets profile and tests",
+      "validation": "node --test references/profiles/browser-hook-snippets/tests/practical-hooks.test.js"
+    },
+    {
+      "file": "references/profiles/browser-hook-snippets/scripts/func_io_hook.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Practical function I/O hook snippet for capturing call arguments, return values, and stack traces",
+      "validation": "node --test references/profiles/browser-hook-snippets/tests/practical-hooks.test.js"
+    },
+    {
+      "file": "references/profiles/browser-hook-snippets/scripts/jsvmp_sampler.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "JSVMP opcode and register sampler hook for main-world interpreter tracing",
+      "validation": "node --test references/profiles/browser-hook-snippets/tests/practical-hooks.test.js"
+    },
+    {
+      "file": "references/profiles/browser-hook-snippets/scripts/sign_entry_hook.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Signature entry hook snippet for locating request signing call sites",
+      "validation": "node --test references/profiles/browser-hook-snippets/tests/practical-hooks.test.js"
+    },
+    {
+      "file": "references/profiles/browser-hook-snippets/tests/practical-hooks.test.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Offline unit tests for practical browser hook snippets",
+      "validation": "node --test references/profiles/browser-hook-snippets/tests/practical-hooks.test.js"
+    },
+    {
+      "file": "references/profiles/env-patch/scripts/auto-probe-and-patch.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Native stealth kit and auto-probe environment patching helper",
+      "validation": "node references/profiles/env-patch/tests/run-suite.mjs"
+    },
+    {
+      "file": "references/profiles/env-patch/tests/test-auto-probe-and-patch.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "VM-isolated unit tests for native stealth cloak and auto-probe patching",
+      "validation": "node references/profiles/env-patch/tests/run-suite.mjs"
+    },
+    {
+      "file": "references/profiles/static-ast/package.json",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Package manifest for static AST deobfuscation profile and tests",
+      "validation": "node --test references/profiles/static-ast/tests/deobfuscate-passes.test.js"
+    },
+    {
+      "file": "references/profiles/static-ast/scripts/fold-constants.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Static AST constant folding pass with scope-safe undefined checks",
+      "validation": "node --test references/profiles/static-ast/tests/deobfuscate-passes.test.js"
+    },
+    {
+      "file": "references/profiles/static-ast/scripts/run-pipeline.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Multi-pass static AST deobfuscation pipeline runner",
+      "validation": "node --test references/profiles/static-ast/tests/deobfuscate-passes.test.js"
+    },
+    {
+      "file": "references/profiles/static-ast/scripts/unflatten-cff.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Control-flow flattening unflatten pass for switch-based state machines",
+      "validation": "node --test references/profiles/static-ast/tests/deobfuscate-passes.test.js"
+    },
+    {
+      "file": "references/profiles/static-ast/scripts/unpack-webpack.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Webpack bundle module extractor pass",
+      "validation": "node --test references/profiles/static-ast/tests/deobfuscate-passes.test.js"
+    },
+    {
+      "file": "references/profiles/static-ast/tests/deobfuscate-passes.test.js",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 enhancement; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Unit tests for static AST deobfuscation passes and pipeline",
+      "validation": "node --test references/profiles/static-ast/tests/deobfuscate-passes.test.js"
     }
   ]
 }

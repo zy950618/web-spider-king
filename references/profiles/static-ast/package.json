@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test": "node tests/profile.test.js && node tests/string-arrays.test.js"
+    "test": "node tests/profile.test.js && node tests/string-arrays.test.js && node tests/deobfuscate-passes.test.js"
   },
   "dependencies": {
     "@babel/generator": "7.29.1",

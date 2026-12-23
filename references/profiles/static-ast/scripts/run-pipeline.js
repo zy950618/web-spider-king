@@ -87,6 +87,8 @@ function main() {
   }
   const sourcePath = path.join(outputDir, '00_source.js');
   const rewritePath = path.join(outputDir, '01_safe_rewrite.js');
+  const foldPath = path.join(outputDir, '02_fold_constants.js');
+  const cffPath = path.join(outputDir, '03_unflatten_cff.js');
   const detectionPath = path.join(outputDir, 'detection.json');
   const metricsPath = path.join(outputDir, 'metrics.json');
   const reportPath = path.join(outputDir, 'pipeline-report.json');
@@ -94,6 +96,8 @@ function main() {
   const generatedPaths = [
     sourcePath,
     rewritePath,
+    foldPath,
+    cffPath,
     detectionPath,
     metricsPath,
     reportPath,
@@ -173,6 +177,25 @@ function main() {
     }
   }
 
+  if (report.status === 'ok') {
+    const fold = runStep(path.join(__dirname, 'fold-constants.js'), [path.join(outputDir, report.lastGoodFile), foldPath]);
+    report.steps.push({ id: 'fold-constants', ...stepSummary(fold) });
+    if (fold.status === 'ok') report.lastGoodFile = '02_fold_constants.js';
+    else {
+      report.status = fold.status;
+      report.failedStep = 'fold-constants';
+    }
+  }
+
+  if (report.status === 'ok') {
+    const cff = runStep(path.join(__dirname, 'unflatten-cff.js'), [path.join(outputDir, report.lastGoodFile), cffPath]);
+    report.steps.push({ id: 'unflatten-cff', ...stepSummary(cff) });
+    if (cff.status === 'ok') report.lastGoodFile = '03_unflatten_cff.js';
+    else {
+      report.status = cff.status;
+      report.failedStep = 'unflatten-cff';
+    }
+  }
   const currentPath = path.join(outputDir, report.lastGoodFile);
   const metrics = runStep(path.join(__dirname, 'collect-metrics.js'), [currentPath, metricsPath]);
   report.steps.push({ id: 'metrics', ...stepSummary(metrics) });

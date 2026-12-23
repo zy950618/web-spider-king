@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "test": "npm run test:local",
-    "test:local": "node tests/static-contract.test.js && node tests/runtime-contract.test.js",
+    "test:local": "node tests/static-contract.test.js && node tests/runtime-contract.test.js && node tests/practical-hooks.test.js",
     "test:browser": "node tests/browser-semantic.test.mjs"
   }
 }

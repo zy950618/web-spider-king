@@ -12,13 +12,26 @@
   ],
   "summary": {
     "inventory_scope": "All non-ignored files under references/, including this inventory file itself.",
-    "total_reference_files": 228,
+    "total_reference_files": 241,
     "in_v1_baseline": 225,
-    "in_v2_v3_entries": 23,
+    "in_v2_v3_entries": 39,
     "new_outside_v1_baseline": [
       "references/browser-host-selection.md",
+      "references/host-adapter/host-a-camoufox-map.md",
+      "references/host-adapter/host-b-patchright-map.md",
+      "references/host-adapter/index.md",
       "references/license-inventory.json",
-      "references/profiles/env-patch/tests/test-composition.js"
+      "references/profiles/browser-hook-snippets/scripts/func_io_hook.js",
+      "references/profiles/browser-hook-snippets/scripts/jsvmp_sampler.js",
+      "references/profiles/browser-hook-snippets/scripts/sign_entry_hook.js",
+      "references/profiles/browser-hook-snippets/tests/practical-hooks.test.js",
+      "references/profiles/env-patch/scripts/auto-probe-and-patch.js",
+      "references/profiles/env-patch/tests/test-auto-probe-and-patch.js",
+      "references/profiles/env-patch/tests/test-composition.js",
+      "references/profiles/static-ast/scripts/fold-constants.js",
+      "references/profiles/static-ast/scripts/unflatten-cff.js",
+      "references/profiles/static-ast/scripts/unpack-webpack.js",
+      "references/profiles/static-ast/tests/deobfuscate-passes.test.js"
     ]
   },
   "roots": [
@@ -56,9 +69,9 @@
     },
     {
       "root": "references/profiles/browser-hook-snippets",
-      "file_count": 16,
+      "file_count": 20,
       "in_v1_baseline": 16,
-      "in_v2_v3_entries": 0,
+      "in_v2_v3_entries": 5,
       "package_json_license": null,
       "package_json_author": null,
       "upstream_license_file": null,
@@ -67,9 +80,9 @@
     },
     {
       "root": "references/profiles/env-patch",
-      "file_count": 66,
+      "file_count": 68,
       "in_v1_baseline": 65,
-      "in_v2_v3_entries": 4,
+      "in_v2_v3_entries": 6,
       "package_json_license": null,
       "package_json_author": null,
       "upstream_license_file": null,
@@ -78,9 +91,9 @@
     },
     {
       "root": "references/profiles/static-ast",
-      "file_count": 15,
+      "file_count": 19,
       "in_v1_baseline": 15,
-      "in_v2_v3_entries": 2,
+      "in_v2_v3_entries": 8,
       "package_json_license": null,
       "package_json_author": null,
       "upstream_license_file": null,
@@ -108,6 +121,17 @@
       "upstream_license_file": null,
       "status": "unresolved-inherited-v1-permissions",
       "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/host-adapter",
+      "file_count": 3,
+      "in_v1_baseline": 0,
+      "in_v2_v3_entries": 3,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "local-change-only",
+      "notes": "Local host-adapter routing and mapping docs added in workspace; see provenance.json."
     }
   ]
 }

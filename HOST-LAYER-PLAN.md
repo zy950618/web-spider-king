@@ -56,7 +56,7 @@ startup-triage-playbook.md 32 | native-transport-profile-playbook.md 32 ...
 - 校验联动：每个位于 `references/` 的文档必须从 `SKILL.md` 链接图可达（`unrouted reference`）；`scripts/_validator_rules.py` 的短语规则**绑定具体文件路径**（如 `host-choice` 规则绑定 `references/browser-host-selection.md`）；`provenance.json` baseline 恰好 267 项，改名曾触发 `v1 resource removed` + `coverage mismatch`。
 - 现有分层是**索引分层**而非目录分层：`SKILL.md` 仅 58 行 / 17 链接，路由靠 `resource-index.md` 的 7 个语义节 + playbook 互链，该图已通过全部校验。
 
-**E7｜基线测试状态**（判断回归用）：全量 59 个单测中 6 个失败，已用 `git worktree` 检出 HEAD 逐条对照，**失败集合完全相同**，根因是 macOS `/var → /private/var` 符号链接被 `scripts/scaffold_reverse_project.py` 第 192 行的 `_reject_link_or_reparse` 拒绝——既有环境问题，与宿主改动无关。
+**E7｜基线测试状态**（判断回归用）：**68 项单测全过**（按主控方提供的最新基线同步；本次文档改动后的脚本校验与单测由主控方统一执行）。
 
 ## 3. 宿主能力与实战经验（真实安装运行所得）
 
