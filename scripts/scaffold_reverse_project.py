@@ -244,19 +244,40 @@ def _validate_resolved_target(project_root: Path, target: Path) -> None:
     _require_within(resolved_root, resolved_existing)
 
 
-def _mkdir_without_links(path: Path) -> None:
+def _mkdir_without_links(path: Path) -> Path:
+    """Create missing tail directories under a non-link trusted existing ancestor.
+
+    Security boundary:
+    - Allows OS-level symlinked ancestors *above* the deepest existing directory
+      (such as macOS ``/var -> private/var`` or ``/tmp -> private/tmp``).
+    - Rejects ``existing`` itself if it is a symlink/reparse point or not a dir,
+      resolves ``existing`` to ``trusted_base``, and enforces no-symlink and
+      ``trusted_base`` containment for every newly created tail segment.
+    - Assumes single-host non-concurrent filesystem behavior (not immune to
+      kernel-level TOCTOU races by an active privileged local attacker).
+    """
     path = _absolute_path(path)
-    anchor = Path(path.anchor)
-    current = anchor
-    for part in path.relative_to(anchor).parts:
-        current /= part
+    existing = path
+    while not _lexists(existing) and existing != existing.parent:
+        existing = existing.parent
+    _reject_link_or_reparse(existing)
+    if not existing.is_dir():
+        raise NotADirectoryError(existing)
+    trusted_base = existing.resolve(strict=True)
+    if existing == path:
+        return trusted_base
+    current = trusted_base
+    for part in path.relative_to(existing).parts:
+        current = current / part
         if _lexists(current):
             _reject_link_or_reparse(current)
             if not current.is_dir():
                 raise NotADirectoryError(current)
-            continue
-        current.mkdir()
-        _reject_link_or_reparse(current)
+        else:
+            current.mkdir()
+            _reject_link_or_reparse(current)
+        _require_within(trusted_base, current.resolve(strict=True))
+    return current
 
 
 def _mkdir_in_project(project_root: Path, path: Path) -> None:
@@ -1416,8 +1437,7 @@ def build_templates(slug: str, spec: ProfileSpec) -> dict[str, str]:
 
 def scaffold(root: Path, name: str, profile: str, force: bool) -> tuple[Path, WriteStats]:
     slug = slugify(name)
-    root = _absolute_path(root)
-    _mkdir_without_links(root)
+    root = _mkdir_without_links(_absolute_path(root))
     project = root / slug
     if _lexists(project):
         _reject_link_or_reparse(project)

@@ -6,8 +6,12 @@ permissions:
   contents: read
 jobs:
   candidate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,4 +21,4 @@ jobs:
         with:
           python-version: '3.14'
       - name: Candidate standard install and offline gate
-        run: python -B scripts/build_release.py --output "$RUNNER_TEMP/web-spider-king-v2.zip" --report "$RUNNER_TEMP/release-report.json"
+        run: python -B scripts/build_release.py --output "$RUNNER_TEMP/web-spider-king-v3.zip" --report "$RUNNER_TEMP/v3-release-report.json"

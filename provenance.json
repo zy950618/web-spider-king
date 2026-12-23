@@ -340,8 +340,8 @@
         "symbol": "jobs.verify"
       },
       "license": "Independent v2 change; no upstream code copied. Inherited v1 permissions remain unresolved; see NOTICE.md.",
-      "purpose": "Single Ubuntu Node22 Python312 job invoking identical local gate",
-      "validation": "validate_skill and full offline regression; targeted step evidence in external JSONL"
+      "purpose": "Ubuntu and macOS Node 22 Python 3.14 matrix (jobs.candidate, adapted from upstream jobs.verify) invoking build_release.py",
+      "validation": "validate_skill --release and full offline regression; CI matrix runs build_release.py for v3 (line 24)"
     },
     {
       "file": "CHANGELOG.md",
@@ -712,6 +712,30 @@
       "license": "Local repository policy; inherited permissions remain unresolved; see NOTICE.md.",
       "purpose": "Exclude IDE state, dependency trees and generated caches from the repository",
       "validation": "Coverage scan ignores these paths; clean-clone offline suite verifies tracked noise stays out"
+    },
+    {
+      "file": "scripts/scaffold_reverse_project.py",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Enforce trusted ancestor path containment and reject symlinks/hardlinks when scaffolding",
+      "validation": "tests/test_scaffold_path_policy.py and full unittest suite"
+    },
+    {
+      "file": "tests/test_scaffold_path_policy.py",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Regression tests for scaffold_reverse_project.py path trust boundary and link rejection",
+      "validation": "unittest discovery for test_scaffold_path_policy.py"
+    },
+    {
+      "file": "references/license-inventory.json",
+      "reuse": "local-change",
+      "source": null,
+      "license": "Local V3 repair; inherited permissions remain unresolved; see NOTICE.md.",
+      "purpose": "Machine-readable license and provenance inventory across references/ resource roots",
+      "validation": "validate_skill.py --release JSON and provenance coverage check"
     }
   ]
 }

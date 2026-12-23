@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "delivery_version": "3.0.0",
+  "distribution_status": {
+    "local_use": "available; explicit offline validation only",
+    "public_redistribution": "blocked-pending-permissions"
+  },
+  "retained_notices": [
+    "NOTICE.md",
+    "LICENSES/JSReverser-MCP-Apache-2.0.txt",
+    "LICENSES/creation-tool-MIT.txt"
+  ],
+  "summary": {
+    "inventory_scope": "All non-ignored files under references/, including this inventory file itself.",
+    "total_reference_files": 228,
+    "in_v1_baseline": 225,
+    "in_v2_v3_entries": 23,
+    "new_outside_v1_baseline": [
+      "references/browser-host-selection.md",
+      "references/license-inventory.json",
+      "references/profiles/env-patch/tests/test-composition.js"
+    ]
+  },
+  "roots": [
+    {
+      "root": "references",
+      "file_count": 97,
+      "in_v1_baseline": 95,
+      "in_v2_v3_entries": 17,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/experience-cards",
+      "file_count": 4,
+      "in_v1_baseline": 4,
+      "in_v2_v3_entries": 0,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/experience-fixtures",
+      "file_count": 5,
+      "in_v1_baseline": 5,
+      "in_v2_v3_entries": 0,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/profiles/browser-hook-snippets",
+      "file_count": 16,
+      "in_v1_baseline": 16,
+      "in_v2_v3_entries": 0,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/profiles/env-patch",
+      "file_count": 66,
+      "in_v1_baseline": 65,
+      "in_v2_v3_entries": 4,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/profiles/static-ast",
+      "file_count": 15,
+      "in_v1_baseline": 15,
+      "in_v2_v3_entries": 2,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/runtime-recipes",
+      "file_count": 11,
+      "in_v1_baseline": 11,
+      "in_v2_v3_entries": 0,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    },
+    {
+      "root": "references/tooling",
+      "file_count": 14,
+      "in_v1_baseline": 14,
+      "in_v2_v3_entries": 0,
+      "package_json_license": null,
+      "package_json_author": null,
+      "upstream_license_file": null,
+      "status": "unresolved-inherited-v1-permissions",
+      "notes": "No discoverable LICENSE/COPYING grant in supplied tree; see NOTICE.md."
+    }
+  ]
+}
